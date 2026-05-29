@@ -1,0 +1,61 @@
+header {
+  display: flex;
+  justify-content: flex-start; /* Alinha os itens à esquerda */
+  text-align: left;           /* Garante alinhamento de texto à esquerda */
+  padding: 20px;              /* Adicione um espaçamento para não ficar colado na borda */
+  background-color: white;
+}
+
+header nav button {
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-size: 16px;
+  padding: 10px;
+  color: #333;
+  transition: color 0.3s;
+}
+
+header nav button:hover {
+  color: #000;
+  text-decoration: underline;
+}
+
+header h1 {
+  position: absolute; /* Tira o elemento do fluxo do flex */
+  left: 50%;          /* Move para 50% da largura da tela */
+  transform: translateX(-50%); /* Puxa ele para trás na metade do tamanho dele para centralizar perfeitamente */
+  margin: 0;
+  font-size: 3rem; /* Ajuste o tamanho conforme necessário */
+  color: #333;
+}
+
+.footer-studio {
+  position: fixed;
+  bottom: 0;
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background-color: white;
+}
+
+.social-nav {
+  justify-content: flex-end;
+}
+/* No seu app.component.css */
+.whatsapp-link {
+  margin-left: auto; /* Empurra o ícone para a direita */
+  display: flex;
+  align-items: center;
+}
+.social-nav img {
+  width: 30px;
+  height: 30px;
+}
+.social-nav {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  margin-left: auto; /* empurra tudo para a direita */
+}
