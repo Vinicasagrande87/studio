@@ -1,42 +1,48 @@
 <section class="topo">
   <div class="container">
     <span class="eyebrow">Procedimentos</span>
-    <h1>Tratamentos pensados para <em>você</em></h1>
-    <p>Tecnologia, técnica e um plano feito sob medida, do primeiro contato ao resultado.</p>
+    <h1 [innerHTML]="paginas().procedimentosTitulo | destaque"></h1>
+    <p>{{ paginas().procedimentosTexto }}</p>
 
     <nav class="atalhos">
-      @for (p of procedimentos; track p.slug) {
+      @for (p of procedimentos(); track p.slug) {
         <a [routerLink]="[]" [fragment]="p.slug">{{ p.titulo }}</a>
       }
     </nav>
   </div>
 </section>
 
-@for (p of procedimentos; track p.slug; let i = $index) {
+@for (p of procedimentos(); track p.slug; let i = $index) {
   <section class="secao procedimento" [id]="p.slug" [class.invertido]="i % 2 === 1">
     <div class="container procedimento-grid">
       <div class="galeria" appReveal>
-        <img class="principal" [src]="p.imagem" [alt]="p.titulo" loading="lazy">
-        <div class="miniaturas">
-          @for (img of p.galeria; track img) {
-            <img [src]="img" [alt]="p.titulo" loading="lazy">
-          }
-        </div>
+        @if (p.imagem) {
+          <img class="principal" [src]="p.imagem" [alt]="p.titulo" loading="lazy">
+        }
+        @if (p.galeria.length) {
+          <div class="miniaturas">
+            @for (img of p.galeria; track $index) {
+              <img [src]="img" [alt]="p.titulo" loading="lazy">
+            }
+          </div>
+        }
       </div>
 
       <div class="info" appReveal>
-        <span class="numero">0{{ i + 1 }}</span>
+        <span class="numero">{{ i + 1 < 10 ? '0' : '' }}{{ i + 1 }}</span>
         <h2>{{ p.titulo }}</h2>
         @for (paragrafo of p.descricao; track $index) {
           <p>{{ paragrafo }}</p>
         }
 
-        <h3>Indicado para</h3>
-        <ul class="indicacoes">
-          @for (item of p.indicacoes; track item) {
-            <li><ion-icon name="checkmark-circle"></ion-icon> {{ item }}</li>
-          }
-        </ul>
+        @if (p.indicacoes.length) {
+          <h3>Indicado para</h3>
+          <ul class="indicacoes">
+            @for (item of p.indicacoes; track $index) {
+              <li><ion-icon name="checkmark-circle"></ion-icon> {{ item }}</li>
+            }
+          </ul>
+        }
 
         <a class="btn btn-vinho" [href]="p.whatsapp" target="_blank" rel="noopener">
           <ion-icon name="logo-whatsapp"></ion-icon> Agendar avaliação
@@ -46,31 +52,33 @@
   </section>
 }
 
-<section class="secao faq">
-  <div class="container faq-container">
-    <div class="secao-titulo" appReveal>
-      <span class="eyebrow">Dúvidas</span>
-      <h2>Perguntas <em>frequentes</em></h2>
-    </div>
+@if (perguntas().length) {
+  <section class="secao faq">
+    <div class="container faq-container">
+      <div class="secao-titulo" appReveal>
+        <span class="eyebrow">Dúvidas</span>
+        <h2>Perguntas <em>frequentes</em></h2>
+      </div>
 
-    <ion-accordion-group appReveal>
-      @for (q of perguntas; track q.pergunta) {
-        <ion-accordion [value]="q.pergunta">
-          <ion-item slot="header" lines="none">
-            <ion-label class="ion-text-wrap">{{ q.pergunta }}</ion-label>
-          </ion-item>
-          <div class="resposta" slot="content">{{ q.resposta }}</div>
-        </ion-accordion>
-      }
-    </ion-accordion-group>
-  </div>
-</section>
+      <ion-accordion-group appReveal>
+        @for (q of perguntas(); track $index) {
+          <ion-accordion [value]="'p' + $index">
+            <ion-item slot="header" lines="none">
+              <ion-label class="ion-text-wrap">{{ q.pergunta }}</ion-label>
+            </ion-item>
+            <div class="resposta" slot="content">{{ q.resposta }}</div>
+          </ion-accordion>
+        }
+      </ion-accordion-group>
+    </div>
+  </section>
+}
 
 <section class="cta">
   <div class="container" appReveal>
-    <h2>Ficou com alguma <em>dúvida</em>?</h2>
+    <h2 class="titulo-claro">Ficou com alguma <em>dúvida</em>?</h2>
     <p>Chame no WhatsApp e converse diretamente com a Dai.</p>
-    <a class="btn btn-dourado" [href]="whatsapp" target="_blank" rel="noopener">
+    <a class="btn btn-dourado" [href]="whatsapp()" target="_blank" rel="noopener">
       <ion-icon name="logo-whatsapp"></ion-icon> Falar com a Dai
     </a>
   </div>

@@ -179,3 +179,207 @@ p {
 img {
   max-width: 100%;
 }
+
+/* Destaque (*texto*) em títulos sobre fundo escuro */
+.titulo-claro em {
+  color: var(--dourado-claro);
+}
+
+/* ===================================================== */
+/* ===== Painel administrativo (/admin) ===== */
+/* ===================================================== */
+.admin-cartao {
+  background: #fff;
+  border-radius: 18px;
+  padding: 24px;
+  margin-bottom: 20px;
+  box-shadow: 0 4px 18px rgba(79, 21, 37, 0.06);
+}
+
+.admin-cartao h2 {
+  font-size: 1.7rem;
+  margin-bottom: 4px;
+}
+
+.admin-cartao .ajuda {
+  font-size: 0.85rem;
+  margin: 0 0 20px;
+  line-height: 1.5;
+}
+
+.campo {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-bottom: 16px;
+}
+
+.campo label,
+.campo .rotulo {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--vinho-escuro);
+}
+
+.campo small {
+  font-size: 0.75rem;
+  color: var(--texto-suave);
+  line-height: 1.4;
+}
+
+.campo input,
+.campo textarea,
+.campo select {
+  width: 100%;
+  font: inherit;
+  font-size: 0.95rem;
+  color: var(--texto);
+  background: var(--creme);
+  border: 1px solid #ddd0c4;
+  border-radius: 12px;
+  padding: 12px 14px;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.campo input:focus,
+.campo textarea:focus,
+.campo select:focus {
+  outline: none;
+  border-color: var(--vinho);
+  box-shadow: 0 0 0 3px rgba(122, 31, 53, 0.12);
+}
+
+.campo textarea {
+  resize: vertical;
+  min-height: 90px;
+  line-height: 1.55;
+}
+
+.campos-2 {
+  display: grid;
+  gap: 0 18px;
+  grid-template-columns: 1fr;
+}
+
+@media (min-width: 720px) {
+  .campos-2 {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.item-lista {
+  border: 1px solid #ecdfd3;
+  border-radius: 16px;
+  padding: 18px;
+  margin-bottom: 14px;
+  background: #fffdfb;
+}
+
+.item-topo {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+.item-topo strong {
+  font-family: var(--fonte-titulo);
+  font-size: 1.3rem;
+  font-weight: 600;
+  color: var(--vinho-escuro);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.item-acoes {
+  display: flex;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+.btn-icone {
+  width: 36px;
+  height: 36px;
+  border: none;
+  border-radius: 50%;
+  display: inline-grid;
+  place-items: center;
+  font-size: 1rem;
+  cursor: pointer;
+  background: var(--nude);
+  color: var(--vinho);
+  transition: background 0.2s;
+}
+
+.btn-icone:hover {
+  background: var(--dourado-claro);
+}
+
+.btn-icone:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+
+.btn-icone.perigo {
+  background: #fbe9e9;
+  color: #b3261e;
+}
+
+.btn-icone.perigo:hover {
+  background: #f5d0ce;
+}
+
+.btn-adicionar {
+  width: 100%;
+  border: 2px dashed #ddd0c4;
+  background: transparent;
+  color: var(--vinho);
+  border-radius: 16px;
+  padding: 14px;
+  font: inherit;
+  font-weight: 500;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.btn-adicionar:hover {
+  border-color: var(--vinho);
+  background: rgba(122, 31, 53, 0.03);
+}
+
+.barra-salvar {
+  position: sticky;
+  bottom: 0;
+  z-index: 5;
+  display: flex;
+  justify-content: flex-end;
+  padding: 14px 0;
+  background: linear-gradient(0deg, #f6f1ec 70%, rgba(246, 241, 236, 0));
+}
+
+.dica {
+  background: #fff8e8;
+  border: 1px solid var(--dourado-claro);
+  border-radius: 12px;
+  padding: 12px 16px;
+  font-size: 0.85rem;
+  line-height: 1.5;
+  margin-bottom: 20px;
+}
+
+.erro-texto {
+  color: #b3261e;
+  font-size: 0.88rem;
+}
+
+.btn:disabled {
+  opacity: 0.6;
+  cursor: wait;
+  transform: none;
+  box-shadow: none;
+}

@@ -209,6 +209,20 @@ ion-menu-button {
   transition: color 0.2s;
 }
 
+.rodape li.info {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  font-size: 0.92rem;
+  white-space: pre-line;
+}
+
+.rodape li.info ion-icon {
+  flex-shrink: 0;
+  margin-top: 3px;
+  color: var(--dourado);
+}
+
 .rodape li a:hover {
   color: var(--dourado-claro);
 }
@@ -223,14 +237,39 @@ ion-menu-button {
   text-align: center;
 }
 
-/* ===== Botão flutuante do WhatsApp ===== */
-.fab-whats {
-  --background: #25d366;
-  --background-hover: #1ebe5a;
-  --background-activated: #1ebe5a;
-  --color: #fff;
-  --box-shadow: 0 8px 24px rgba(37, 211, 102, 0.45);
+/* ===== Botões flutuantes (Instagram + WhatsApp) ===== */
+.flutuantes {
+  right: calc(16px + var(--ion-safe-area-right, 0px));
+  bottom: calc(16px + var(--ion-safe-area-bottom, 0px));
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.flutuante {
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  color: #fff;
   font-size: 1.6rem;
+  text-decoration: none;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.flutuante:hover {
+  transform: translateY(-3px) scale(1.05);
+}
+
+.flutuante.whats {
+  background: #25d366;
+  box-shadow: 0 8px 24px rgba(37, 211, 102, 0.45);
+}
+
+.flutuante.insta {
+  background: radial-gradient(circle at 30% 107%, #fdf497 0%, #fd5949 45%, #d6249f 60%, #285aeb 90%);
+  box-shadow: 0 8px 24px rgba(214, 36, 159, 0.4);
 }
 
 /* ===== Celular ===== */

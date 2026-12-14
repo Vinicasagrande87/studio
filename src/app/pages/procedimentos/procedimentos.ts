@@ -1,24 +1,29 @@
-import { Component, ElementRef, inject } from '@angular/core';
+import { Component, ElementRef, computed, inject } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { ActivatedRoute, RouterLink } from '@angular/router';
 import { IonAccordion, IonAccordionGroup, IonIcon, IonItem, IonLabel } from '@ionic/angular';
-import { PERGUNTAS_FREQUENTES, PROCEDIMENTOS } from '../../data/procedimentos';
-import { linkWhatsapp } from '../../shared/contato';
+import { Conteudo } from '../../services/conteudo';
+import { Destaque } from '../../shared/destaque';
 import { Reveal } from '../../shared/reveal';
 
 @Component({
   selector: 'app-procedimentos',
-  imports: [RouterLink, IonIcon, IonAccordionGroup, IonAccordion, IonItem, IonLabel, Reveal],
+  imports: [RouterLink, IonIcon, IonAccordionGroup, IonAccordion, IonItem, IonLabel, Reveal, Destaque],
   templateUrl: './procedimentos.html',
   styleUrl: './procedimentos.css',
 })
 export class Procedimentos {
-  protected readonly procedimentos = PROCEDIMENTOS.map((p) => ({
-    ...p,
-    whatsapp: linkWhatsapp(p.mensagem),
-  }));
-  protected readonly perguntas = PERGUNTAS_FREQUENTES;
-  protected readonly whatsapp = linkWhatsapp();
+  private readonly conteudo = inject(Conteudo);
+
+  protected readonly paginas = this.conteudo.paginas;
+  protected readonly perguntas = this.conteudo.perguntas;
+  protected readonly procedimentos = computed(() =>
+    this.conteudo.procedimentos().map((p) => ({
+      ...p,
+      whatsapp: this.conteudo.linkWhatsapp(p.mensagem),
+    })),
+  );
+  protected readonly whatsapp = computed(() => this.conteudo.linkWhatsapp());
 
   constructor() {
     const el = inject<ElementRef<HTMLElement>>(ElementRef);

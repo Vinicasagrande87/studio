@@ -1,14 +1,11 @@
-import { Component, viewChild } from '@angular/core';
+import { Component, computed, inject, signal, viewChild } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { NavigationEnd, Router, RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
-import { inject } from '@angular/core';
 import { filter } from 'rxjs';
 import {
   IonApp,
   IonButtons,
   IonContent,
-  IonFab,
-  IonFabButton,
   IonHeader,
   IonIcon,
   IonItem,
@@ -21,24 +18,31 @@ import {
 } from '@ionic/angular';
 import { addIcons } from 'ionicons';
 import {
+  addOutline,
+  arrowDown,
   arrowForward,
+  arrowUp,
   bagHandleOutline,
   callOutline,
   checkmarkCircle,
   flashOutline,
   heartOutline,
   homeOutline,
+  imageOutline,
+  leafOutline,
+  locationOutline,
+  logOutOutline,
   logoInstagram,
   logoWhatsapp,
+  openOutline,
   personOutline,
+  shieldCheckmarkOutline,
   sparklesOutline,
+  starOutline,
+  timeOutline,
+  trashOutline,
 } from 'ionicons/icons';
-import {
-  INSTAGRAM_URL,
-  INSTAGRAM_USUARIO,
-  WHATSAPP_EXIBICAO,
-  linkWhatsapp,
-} from './shared/contato';
+import { Conteudo } from './services/conteudo';
 
 @Component({
   selector: 'app-root',
@@ -58,51 +62,65 @@ import {
     IonItem,
     IonLabel,
     IonIcon,
-    IonFab,
-    IonFabButton,
   ],
   templateUrl: './app.html',
   styleUrl: './app.css',
 })
 export class App {
+  private readonly conteudo = inject(Conteudo);
+
   protected readonly links = [
     { titulo: 'Início', rota: '/home', icone: 'home-outline' },
     { titulo: 'Procedimentos', rota: '/procedimentos', icone: 'sparkles-outline' },
     { titulo: 'Produtos', rota: '/produtos', icone: 'bag-handle-outline' },
   ];
 
-  protected readonly whatsapp = linkWhatsapp();
-  protected readonly whatsappExibicao = WHATSAPP_EXIBICAO;
-  protected readonly instagram = INSTAGRAM_URL;
-  protected readonly instagramUsuario = INSTAGRAM_USUARIO;
+  protected readonly contato = this.conteudo.contato;
+  protected readonly whatsapp = computed(() => this.conteudo.linkWhatsapp());
   protected readonly ano = new Date().getFullYear();
 
-  private readonly conteudo = viewChild(IonContent);
+  /** No /admin o cabeçalho, rodapé e botão do WhatsApp do site ficam escondidos. */
+  protected readonly emAdmin = signal(false);
+
+  private readonly conteudoPagina = viewChild(IonContent);
 
   constructor() {
     addIcons({
+      addOutline,
+      arrowDown,
       arrowForward,
+      arrowUp,
       bagHandleOutline,
       callOutline,
       checkmarkCircle,
       flashOutline,
       heartOutline,
       homeOutline,
+      imageOutline,
+      leafOutline,
+      locationOutline,
+      logOutOutline,
       logoInstagram,
       logoWhatsapp,
+      openOutline,
       personOutline,
+      shieldCheckmarkOutline,
       sparklesOutline,
+      starOutline,
+      timeOutline,
+      trashOutline,
     });
 
-    // Ao trocar de página, volta para o topo (exceto quando o link aponta para uma seção)
     inject(Router)
       .events.pipe(
         filter((e): e is NavigationEnd => e instanceof NavigationEnd),
         takeUntilDestroyed(),
       )
       .subscribe((e) => {
+        this.emAdmin.set(e.urlAfterRedirects.startsWith('/admin'));
+        // Ao trocar de página, volta para o topo (exceto quando o link aponta para uma seção)
         if (!e.urlAfterRedirects.includes('#')) {
-          this.conteudo()?.scrollToTop(0);
+          this.conteudoPagina()?.scrollToTop(0);
         }
       });
   }

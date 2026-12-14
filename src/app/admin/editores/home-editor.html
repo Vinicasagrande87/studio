@@ -1,0 +1,219 @@
+<div class="dica">
+  💡 Nos títulos, coloque uma parte entre <strong>*asteriscos*</strong> para ela aparecer em itálico de destaque.
+  Exemplo: <code>Procedimentos que *transformam*</code>
+</div>
+
+<!-- Topo -->
+<section class="admin-cartao">
+  <h2>Topo da página</h2>
+  <p class="ajuda">A primeira coisa que a cliente vê ao abrir o site.</p>
+
+  <div class="campos-2">
+    <div>
+      <div class="campo">
+        <label>Frase pequena acima do título</label>
+        <input [(ngModel)]="form.heroEyebrow">
+      </div>
+      <div class="campo">
+        <label>Título principal</label>
+        <textarea rows="2" [(ngModel)]="form.heroTitulo"></textarea>
+      </div>
+      <div class="campo">
+        <label>Texto abaixo do título</label>
+        <textarea rows="3" [(ngModel)]="form.heroSubtitulo"></textarea>
+      </div>
+    </div>
+    <app-imagem-campo rotulo="Sua foto (de preferência PNG sem fundo)" [(valor)]="form.heroFoto" />
+  </div>
+</section>
+
+<!-- Bio -->
+<section class="admin-cartao">
+  <h2>Conheça a Dai</h2>
+  <p class="ajuda">O quadro com a sua história, ao lado da sua foto.</p>
+
+  <div class="campo">
+    <label>Título do quadro</label>
+    <input [(ngModel)]="form.bioTitulo">
+  </div>
+  <div class="campo">
+    <label>Sua história</label>
+    <textarea rows="5" [(ngModel)]="form.bioTexto"></textarea>
+  </div>
+  <div class="campos-2">
+    <div class="campo">
+      <label>Compromissos</label>
+      <textarea rows="3" [(ngModel)]="compromissosTexto"></textarea>
+      <small>Um por linha.</small>
+    </div>
+    <div class="campo">
+      <label>Assinatura</label>
+      <input [(ngModel)]="form.assinatura">
+      <small>Aparece no selo da foto e no fim do "Sobre o studio".</small>
+    </div>
+  </div>
+</section>
+
+<!-- Diferenciais -->
+<section class="admin-cartao">
+  <h2>Diferenciais</h2>
+  <p class="ajuda">A faixa branca com ícones logo abaixo do topo.</p>
+
+  @for (d of form.diferenciais; track d; let i = $index, primeiro = $first, ultimo = $last) {
+    <div class="item-lista">
+      <div class="item-topo">
+        <strong>{{ d.titulo || 'Novo diferencial' }}</strong>
+        <div class="item-acoes">
+          <button class="btn-icone" type="button" title="Subir" [disabled]="primeiro" (click)="mover(form.diferenciais, i, -1)">
+            <ion-icon name="arrow-up"></ion-icon>
+          </button>
+          <button class="btn-icone" type="button" title="Descer" [disabled]="ultimo" (click)="mover(form.diferenciais, i, 1)">
+            <ion-icon name="arrow-down"></ion-icon>
+          </button>
+          <button class="btn-icone perigo" type="button" title="Remover" (click)="removerDiferencial(i)">
+            <ion-icon name="trash-outline"></ion-icon>
+          </button>
+        </div>
+      </div>
+      <div class="campos-2">
+        <div class="campo">
+          <label>Título</label>
+          <input [(ngModel)]="d.titulo">
+        </div>
+        <div class="campo">
+          <label>Ícone</label>
+          <select [(ngModel)]="d.icone">
+            @for (icone of icones; track icone.nome) {
+              <option [value]="icone.nome">{{ icone.rotulo }}</option>
+            }
+          </select>
+        </div>
+      </div>
+      <div class="campo">
+        <label>Texto</label>
+        <textarea rows="2" [(ngModel)]="d.texto"></textarea>
+      </div>
+    </div>
+  }
+  <button class="btn-adicionar" type="button" (click)="adicionarDiferencial()">
+    <ion-icon name="add-outline"></ion-icon> Adicionar diferencial
+  </button>
+</section>
+
+<!-- Procedimentos (seção) -->
+<section class="admin-cartao">
+  <h2>Seção "Procedimentos"</h2>
+  <p class="ajuda">O título acima dos cards. Os procedimentos em si são editados na aba "Procedimentos".</p>
+  <div class="campos-2">
+    <div class="campo">
+      <label>Frase pequena</label>
+      <input [(ngModel)]="form.procedimentosEyebrow">
+    </div>
+    <div class="campo">
+      <label>Título</label>
+      <input [(ngModel)]="form.procedimentosTitulo">
+    </div>
+  </div>
+  <div class="campo">
+    <label>Texto</label>
+    <textarea rows="2" [(ngModel)]="form.procedimentosTexto"></textarea>
+  </div>
+</section>
+
+<!-- Sobre -->
+<section class="admin-cartao">
+  <h2>Sobre o studio</h2>
+  <div class="campos-2">
+    <div>
+      <div class="campo">
+        <label>Frase pequena</label>
+        <input [(ngModel)]="form.sobreEyebrow">
+      </div>
+      <div class="campo">
+        <label>Título</label>
+        <input [(ngModel)]="form.sobreTitulo">
+      </div>
+      <div class="campo">
+        <label>Texto</label>
+        <textarea rows="7" [(ngModel)]="sobreTexto"></textarea>
+        <small>Deixe uma linha em branco para começar um novo parágrafo.</small>
+      </div>
+    </div>
+    <app-imagem-campo rotulo="Foto do studio" [(valor)]="form.sobreFoto" />
+  </div>
+</section>
+
+<!-- Fatores (seção) -->
+<section class="admin-cartao">
+  <h2>Seção "7 fatores"</h2>
+  <p class="ajuda">O título da seção bordô. Os fatores em si são editados na aba "Fatores".</p>
+  <div class="campos-2">
+    <div class="campo">
+      <label>Frase pequena</label>
+      <input [(ngModel)]="form.fatoresEyebrow">
+    </div>
+    <div class="campo">
+      <label>Título</label>
+      <input [(ngModel)]="form.fatoresTitulo">
+    </div>
+  </div>
+  <div class="campos-2">
+    <div class="campo">
+      <label>Texto</label>
+      <textarea rows="2" [(ngModel)]="form.fatoresTexto"></textarea>
+    </div>
+    <div class="campo">
+      <label>Pergunta do quadro dourado</label>
+      <input [(ngModel)]="form.fatoresCta">
+    </div>
+  </div>
+</section>
+
+<!-- Resultado -->
+<section class="admin-cartao">
+  <h2>Resultado real</h2>
+  <p class="ajuda">Um antes e depois em destaque.</p>
+  <div class="campos-2">
+    <div>
+      <div class="campo">
+        <label>Frase pequena</label>
+        <input [(ngModel)]="form.resultadoEyebrow">
+      </div>
+      <div class="campo">
+        <label>Título</label>
+        <input [(ngModel)]="form.resultadoTitulo">
+      </div>
+      <div class="campo">
+        <label>Texto</label>
+        <textarea rows="4" [(ngModel)]="form.resultadoTexto"></textarea>
+      </div>
+    </div>
+    <app-imagem-campo rotulo="Foto do resultado" [(valor)]="form.resultadoFoto" />
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="admin-cartao">
+  <h2>Chamada final</h2>
+  <p class="ajuda">A faixa escura no fim da página, com o botão de agendar.</p>
+  <div class="campos-2">
+    <div class="campo">
+      <label>Frase pequena</label>
+      <input [(ngModel)]="form.ctaEyebrow">
+    </div>
+    <div class="campo">
+      <label>Título</label>
+      <input [(ngModel)]="form.ctaTitulo">
+    </div>
+  </div>
+  <div class="campo">
+    <label>Texto</label>
+    <textarea rows="2" [(ngModel)]="form.ctaTexto"></textarea>
+  </div>
+</section>
+
+<div class="barra-salvar">
+  <button class="btn btn-vinho" type="button" [disabled]="salvando()" (click)="salvar()">
+    {{ salvando() ? 'Salvando...' : 'Salvar página inicial' }}
+  </button>
+</div>

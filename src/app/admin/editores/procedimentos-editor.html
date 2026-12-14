@@ -1,0 +1,92 @@
+<section class="admin-cartao">
+  <h2>Procedimentos</h2>
+  <p class="ajuda">
+    Aparecem como cards na página inicial e em detalhes na página "Procedimentos", na ordem abaixo.
+    Toque no nome para abrir e editar.
+  </p>
+
+  @for (p of itens; track p; let i = $index, primeiro = $first, ultimo = $last) {
+    <div class="item-lista">
+      <div class="item-topo">
+        <button class="abrir" type="button" (click)="p.aberto = !p.aberto">
+          @if (p.imagem) {
+            <img [src]="p.imagem" alt="">
+          }
+          <strong>{{ p.titulo || 'Novo procedimento' }}</strong>
+          <span class="seta">{{ p.aberto ? '▲' : '▼' }}</span>
+        </button>
+        <div class="item-acoes">
+          <button class="btn-icone" type="button" title="Subir" [disabled]="primeiro" (click)="mover(itens, i, -1)">
+            <ion-icon name="arrow-up"></ion-icon>
+          </button>
+          <button class="btn-icone" type="button" title="Descer" [disabled]="ultimo" (click)="mover(itens, i, 1)">
+            <ion-icon name="arrow-down"></ion-icon>
+          </button>
+          <button class="btn-icone perigo" type="button" title="Excluir" (click)="remover(i)">
+            <ion-icon name="trash-outline"></ion-icon>
+          </button>
+        </div>
+      </div>
+
+      @if (p.aberto) {
+        <div class="campos-2">
+          <div>
+            <div class="campo">
+              <label>Nome do procedimento</label>
+              <input [(ngModel)]="p.titulo">
+            </div>
+            <div class="campo">
+              <label>Resumo (aparece no card da página inicial)</label>
+              <textarea rows="3" [(ngModel)]="p.resumo"></textarea>
+            </div>
+          </div>
+          <app-imagem-campo rotulo="Foto principal" [(valor)]="p.imagem" />
+        </div>
+
+        <div class="campo">
+          <label>Descrição completa</label>
+          <textarea rows="6" [(ngModel)]="p.descricaoTexto"></textarea>
+          <small>Deixe uma linha em branco para começar um novo parágrafo.</small>
+        </div>
+
+        <div class="campos-2">
+          <div class="campo">
+            <label>Indicado para</label>
+            <textarea rows="5" [(ngModel)]="p.indicacoesTexto"></textarea>
+            <small>Um item por linha.</small>
+          </div>
+          <div class="campo">
+            <label>Mensagem do WhatsApp</label>
+            <textarea rows="5" [(ngModel)]="p.mensagem"></textarea>
+            <small>Texto que já vem escrito quando a cliente toca em "Agendar avaliação" neste procedimento.</small>
+          </div>
+        </div>
+
+        <span class="rotulo-galeria">Fotos extras (aparecem embaixo da foto principal)</span>
+        <div class="galeria-editor">
+          @for (foto of p.galeria; track $index; let j = $index) {
+            <div class="foto-extra">
+              <app-imagem-campo [(valor)]="p.galeria[j]" />
+              <button class="btn-icone perigo" type="button" title="Remover foto" (click)="removerFoto(p, j)">
+                <ion-icon name="trash-outline"></ion-icon>
+              </button>
+            </div>
+          }
+          <button class="btn-adicionar foto-nova" type="button" (click)="adicionarFoto(p)">
+            <ion-icon name="add-outline"></ion-icon> Foto extra
+          </button>
+        </div>
+      }
+    </div>
+  }
+
+  <button class="btn-adicionar" type="button" (click)="adicionar()">
+    <ion-icon name="add-outline"></ion-icon> Adicionar procedimento
+  </button>
+</section>
+
+<div class="barra-salvar">
+  <button class="btn btn-vinho" type="button" [disabled]="salvando()" (click)="salvar()">
+    {{ salvando() ? 'Salvando...' : 'Salvar procedimentos' }}
+  </button>
+</div>

@@ -2,12 +2,9 @@
   <div class="cartao">
     <div class="icone"><ion-icon name="bag-handle-outline"></ion-icon></div>
     <span class="eyebrow">Produtos</span>
-    <h1>Estamos preparando <em>algo especial</em></h1>
-    <p>
-      Em breve você vai encontrar aqui os produtos do studio. Enquanto isso, fale com a gente
-      pelo WhatsApp para saber o que está disponível.
-    </p>
-    <a class="btn btn-vinho" [href]="whatsapp" target="_blank" rel="noopener">
+    <h1 [innerHTML]="paginas().produtosTitulo | destaque"></h1>
+    <p>{{ paginas().produtosTexto }}</p>
+    <a class="btn btn-vinho" [href]="whatsapp()" target="_blank" rel="noopener">
       <ion-icon name="logo-whatsapp"></ion-icon> Consultar produtos
     </a>
   </div>

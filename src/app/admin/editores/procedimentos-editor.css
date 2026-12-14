@@ -1,0 +1,68 @@
+.abrir {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+  flex: 1;
+  background: none;
+  border: none;
+  padding: 0;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.abrir img {
+  width: 44px;
+  height: 44px;
+  border-radius: 10px;
+  object-fit: cover;
+  flex-shrink: 0;
+}
+
+.abrir strong {
+  font-family: var(--fonte-titulo);
+  font-size: 1.3rem;
+  font-weight: 600;
+  color: var(--vinho-escuro);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.seta {
+  font-size: 0.7rem;
+  color: var(--dourado);
+}
+
+.rotulo-galeria {
+  display: block;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--vinho-escuro);
+  margin-bottom: 8px;
+}
+
+.galeria-editor {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  align-items: flex-start;
+}
+
+.foto-extra {
+  position: relative;
+  width: 160px;
+}
+
+.foto-extra .btn-icone {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+}
+
+.foto-nova {
+  width: 160px;
+  aspect-ratio: 4 / 5;
+  flex-direction: column;
+}

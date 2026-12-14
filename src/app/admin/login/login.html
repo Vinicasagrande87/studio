@@ -1,0 +1,55 @@
+<div class="fundo">
+  <div class="cartao">
+    <img src="logo-studio.png" alt="" class="logo">
+    <h1>Painel do <em>Studio</em></h1>
+
+    @if (modo() === 'entrar') {
+      <p class="sub">Entre para editar os textos e as fotos do site.</p>
+
+      <form (ngSubmit)="entrar()">
+        <div class="campo">
+          <label for="email">E-mail</label>
+          <input id="email" name="email" type="email" autocomplete="username" required [(ngModel)]="email">
+        </div>
+        <div class="campo">
+          <label for="senha">Senha</label>
+          <input id="senha" name="senha" type="password" autocomplete="current-password" required [(ngModel)]="senha">
+        </div>
+
+        @if (erro()) {
+          <p class="erro-texto">{{ erro() }}</p>
+        }
+
+        <button class="btn btn-vinho btn-bloco" type="submit" [disabled]="carregando() || !email || !senha">
+          {{ carregando() ? 'Entrando...' : 'Entrar' }}
+        </button>
+      </form>
+
+      <button class="link" type="button" (click)="trocarModo('recuperar')">Esqueci minha senha</button>
+    } @else {
+      <p class="sub">Digite seu e-mail e enviaremos um link para criar uma nova senha.</p>
+
+      <form (ngSubmit)="recuperar()">
+        <div class="campo">
+          <label for="email-rec">E-mail</label>
+          <input id="email-rec" name="email" type="email" required [(ngModel)]="email">
+        </div>
+
+        @if (erro()) {
+          <p class="erro-texto">{{ erro() }}</p>
+        }
+        @if (aviso()) {
+          <p class="aviso">{{ aviso() }}</p>
+        }
+
+        <button class="btn btn-vinho btn-bloco" type="submit" [disabled]="carregando() || !email">
+          {{ carregando() ? 'Enviando...' : 'Enviar link' }}
+        </button>
+      </form>
+
+      <button class="link" type="button" (click)="trocarModo('entrar')">Voltar para o login</button>
+    }
+
+    <a class="voltar-site" routerLink="/home">← Voltar para o site</a>
+  </div>
+</div>

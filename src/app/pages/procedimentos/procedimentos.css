@@ -187,10 +187,6 @@ ion-accordion ion-item {
   margin-bottom: 12px;
 }
 
-.cta h2 em {
-  color: var(--dourado-claro);
-}
-
 .cta p {
   color: rgba(255, 255, 255, 0.75);
   margin-bottom: 30px;

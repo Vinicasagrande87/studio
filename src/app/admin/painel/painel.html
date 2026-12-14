@@ -1,0 +1,50 @@
+<div class="painel">
+  <header class="topo">
+    <div class="marca">
+      <img src="logo-studio.png" alt="">
+      <div>
+        <strong>Painel do Studio</strong>
+        <span>{{ email() }}</span>
+      </div>
+    </div>
+    <div class="acoes">
+      <a class="btn btn-contorno btn-sm" href="/home" target="_blank" rel="noopener">
+        <ion-icon name="open-outline"></ion-icon> <span class="ion-hide-sm-down">Ver site</span>
+      </a>
+      <button class="btn btn-vinho btn-sm" type="button" (click)="sair()">
+        <ion-icon name="log-out-outline"></ion-icon> <span class="ion-hide-sm-down">Sair</span>
+      </button>
+    </div>
+  </header>
+
+  <nav class="abas">
+    @for (a of abas; track a.id) {
+      <button type="button" [class.ativa]="aba() === a.id" (click)="aba.set(a.id)">{{ a.titulo }}</button>
+    }
+  </nav>
+
+  <main class="conteudo">
+    <p class="lembrete">As alterações só aparecem no site depois que você tocar em <strong>Salvar</strong> no fim de cada aba.</p>
+
+    <!-- As abas ficam carregadas para não perder o que foi digitado ao trocar de aba -->
+    <div [hidden]="aba() !== 'home'"><app-home-editor /></div>
+    <div [hidden]="aba() !== 'procedimentos'"><app-procedimentos-editor /></div>
+    <div [hidden]="aba() !== 'fatores'">
+      <app-lista-editor
+        tabela="fatores"
+        titulo="7 fatores da remoção de tatuagem"
+        descricao="Aparecem numerados na seção bordô da página inicial."
+        textoAdicionar="Adicionar fator"
+        [campos]="camposFatores" />
+    </div>
+    <div [hidden]="aba() !== 'perguntas'">
+      <app-lista-editor
+        tabela="perguntas"
+        titulo="Perguntas frequentes"
+        descricao="Aparecem no fim da página Procedimentos."
+        textoAdicionar="Adicionar pergunta"
+        [campos]="camposPerguntas" />
+    </div>
+    <div [hidden]="aba() !== 'contato'"><app-contato-editor /></div>
+  </main>
+</div>

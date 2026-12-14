@@ -1,44 +1,26 @@
-import { Component } from '@angular/core';
+import { Component, computed, inject } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { IonIcon } from '@ionic/angular';
-import { FATORES_REMOCAO, PROCEDIMENTOS } from '../../data/procedimentos';
-import { INSTAGRAM_USUARIO, linkWhatsapp } from '../../shared/contato';
+import { Conteudo } from '../../services/conteudo';
+import { Destaque } from '../../shared/destaque';
 import { Reveal } from '../../shared/reveal';
 
 @Component({
   selector: 'app-home',
-  imports: [RouterLink, IonIcon, Reveal],
+  imports: [RouterLink, IonIcon, Reveal, Destaque],
   templateUrl: './home.html',
   styleUrl: './home.css',
 })
 export class Home {
-  protected readonly procedimentos = PROCEDIMENTOS;
-  protected readonly fatores = FATORES_REMOCAO;
-  protected readonly instagramUsuario = INSTAGRAM_USUARIO;
-  protected readonly whatsapp = linkWhatsapp();
-  protected readonly whatsappTatuagem = linkWhatsapp(PROCEDIMENTOS[0].mensagem);
+  private readonly conteudo = inject(Conteudo);
 
-  protected readonly compromissos = [
-    'Avaliação honesta',
-    'Biossegurança em cada sessão',
-    'Acompanhamento até o resultado',
-  ];
+  protected readonly home = this.conteudo.home;
+  protected readonly contato = this.conteudo.contato;
+  protected readonly procedimentos = this.conteudo.procedimentos;
+  protected readonly fatores = this.conteudo.fatores;
 
-  protected readonly diferenciais = [
-    {
-      icone: 'flash-outline',
-      titulo: 'Laser de alta tecnologia',
-      texto: 'Equipamento com comprimentos de onda 532 nm e 1064 nm, para tratar diferentes pigmentos.',
-    },
-    {
-      icone: 'heart-outline',
-      titulo: 'Atendimento individual',
-      texto: 'Um espaço reservado e acolhedor, pensado para você se sentir à vontade.',
-    },
-    {
-      icone: 'person-outline',
-      titulo: 'Plano sob medida',
-      texto: 'Cada pele e cada caso são únicos: o tratamento começa com uma avaliação.',
-    },
-  ];
+  protected readonly whatsapp = computed(() => this.conteudo.linkWhatsapp());
+  protected readonly whatsappTatuagem = computed(() =>
+    this.conteudo.linkWhatsapp(this.procedimentos()[0]?.mensagem),
+  );
 }
