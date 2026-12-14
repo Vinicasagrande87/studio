@@ -1,59 +1,69 @@
-# EduTech
+# Studio Raupp
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 21.2.12.
+Site institucional do Studio Raupp, desenvolvido para apresentar a profissional, os procedimentos e facilitar o agendamento pelo WhatsApp.
 
-## Development server
+O conteúdo do site pode ser atualizado pela própria administradora em um painel protegido, sem precisar alterar o código.
 
-To start a local development server, run:
+## O que o site tem
 
-```bash
-ng serve
-```
+- **Home** com apresentação da Dai, diferenciais, procedimentos em destaque, antes/depois e chamada para agendamento
+- **Página de procedimentos** com galeria, indicações, perguntas frequentes e agendamento por procedimento
+- **Página de produtos** (em breve) e página 404 personalizada
+- **Botões flutuantes** de WhatsApp e Instagram
+- **Layout responsivo** com menu lateral no celular e navegação no desktop
+- **Identidade visual** em bordô e dourado, com as fontes Cormorant e Poppins
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
+## Painel administrativo
 
-## Code scaffolding
+A rota `/admin` reúne, em abas, a edição de textos, fotos, procedimentos, fatores, perguntas frequentes e dados de contato.
 
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
+- Login e recuperação de senha pelo Supabase Auth
+- Envio de fotos com redução e conversão para WebP
+- WhatsApp e Instagram editáveis em campos simples
+- Segurança com Row-Level Security (RLS): leitura pública e escrita apenas para e-mails cadastrados na tabela `admins`
+- Conteúdo padrão no código como reserva, caso o banco não responda
 
-```bash
-ng generate component component-name
-```
+As migrations e o conteúdo inicial do banco ficam na pasta `supabase/`.
 
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
+## Tecnologias
 
-```bash
-ng generate --help
-```
+- [Angular 21](https://angular.dev/) com componentes standalone
+- [Ionic 9](https://ionicframework.com/)
+- [TypeScript](https://www.typescriptlang.org/)
+- [Supabase](https://supabase.com/) (banco de dados, autenticação e armazenamento de fotos)
+- [Vitest](https://vitest.dev/) para testes unitários
+- [Vercel](https://vercel.com/) para publicação
 
-## Building
+## Como rodar localmente
 
-To build the project run:
-
-```bash
-ng build
-```
-
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
-
-## Running unit tests
-
-To execute unit tests with the [Vitest](https://vitest.dev/) test runner, use the following command:
+Pré-requisitos: Node.js e npm.
 
 ```bash
-ng test
+npm ci
+npm start
 ```
 
-## Running end-to-end tests
+Depois, abra `http://localhost:4200/` no navegador. A aplicação recarrega automaticamente ao salvar alterações nos arquivos.
 
-For end-to-end (e2e) testing, run:
+## Outros comandos
 
 ```bash
-ng e2e
+npm run build   # gera a versão de produção em dist/
+npm test        # roda os testes unitários
 ```
 
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
+## Estrutura principal
 
-## Additional Resources
+```text
+src/app/
+├── admin/      # login, recuperação de senha e painel de edição
+├── data/       # conteúdo padrão e dados dos procedimentos
+├── pages/      # home, procedimentos, produtos e página 404
+├── services/   # autenticação e acesso ao Supabase
+└── shared/     # componentes e dados compartilhados
+supabase/       # migrations e conteúdo inicial do banco
+```
 
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+## Publicação
+
+O projeto está configurado para a Vercel pelo arquivo `vercel.json`, com build do Angular e redirecionamento das rotas para o `index.html` (SPA).
