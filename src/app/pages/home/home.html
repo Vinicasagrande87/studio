@@ -1,8 +1,169 @@
-  <main>
-      <img src="home.png" alt="home">
-      <h2> Procedimentos Realizados </h2>
-      
-    
-  </main>
+<!-- ===== HERO ===== -->
+<section class="hero">
+  <div class="container hero-grid">
+    <div class="hero-texto">
+      <span class="eyebrow">Remoção a laser · Regeneração dos fios</span>
+      <h1>A beleza é atemporal, mas precisa <em>refletir quem você é</em></h1>
+      <p class="hero-sub">
+        Remoção de tatuagem e de micropigmentação a laser e tratamentos para a saúde dos fios,
+        com atendimento individual e cuidado em cada detalhe.
+      </p>
+      <div class="hero-acoes">
+        <a class="btn btn-vinho" [href]="whatsapp" target="_blank" rel="noopener">
+          <ion-icon name="logo-whatsapp"></ion-icon> Agendar avaliação
+        </a>
+        <a class="btn btn-contorno" routerLink="/procedimentos">Ver procedimentos</a>
+      </div>
 
+      <div class="hero-bio">
+        <span class="bio-titulo">Conheça a Dai</span>
+        <p>
+          Sou a Dai Raupp. Transformei a vontade de cuidar de pessoas em profissão: estudei, me
+          especializei e criei um espaço onde cada atendimento une técnica, responsabilidade e carinho.
+          Para mim, profissionalismo é ser transparente desde a avaliação e só indicar o que
+          realmente faz sentido para você.
+        </p>
+        <ul class="compromissos">
+          @for (c of compromissos; track c) {
+            <li><ion-icon name="checkmark-circle"></ion-icon> {{ c }}</li>
+          }
+        </ul>
+      </div>
+    </div>
 
+    <div class="hero-foto">
+      <div class="arco-borda"></div>
+      <div class="arco"></div>
+      <img src="home.png" alt="Dai Raupp, do Studio Dai Raupp">
+      <div class="selo">
+        <img src="logo-studio.png" alt="">
+        <div>
+          <strong>Dai Raupp</strong>
+          <span>{{ instagramUsuario }}</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== DIFERENCIAIS ===== -->
+<section class="diferenciais">
+  <div class="container diferenciais-grid">
+    @for (d of diferenciais; track d.titulo) {
+      <div class="diferencial" appReveal>
+        <div class="icone"><ion-icon [name]="d.icone"></ion-icon></div>
+        <div>
+          <h3>{{ d.titulo }}</h3>
+          <p>{{ d.texto }}</p>
+        </div>
+      </div>
+    }
+  </div>
+</section>
+
+<!-- ===== PROCEDIMENTOS ===== -->
+<section class="secao">
+  <div class="container">
+    <div class="secao-titulo" appReveal>
+      <span class="eyebrow">O que fazemos</span>
+      <h2>Procedimentos que <em>transformam</em></h2>
+      <p>Tratamentos realizados com tecnologia, técnica e um olhar cuidadoso para a sua história.</p>
+    </div>
+
+    <div class="cards">
+      @for (p of procedimentos; track p.slug) {
+        <a class="card" [routerLink]="['/procedimentos']" [fragment]="p.slug" appReveal>
+          <div class="card-img">
+            <img [src]="p.imagem" [alt]="p.titulo" loading="lazy">
+          </div>
+          <div class="card-corpo">
+            <h3>{{ p.titulo }}</h3>
+            <p>{{ p.resumo }}</p>
+            <span class="card-link">Saiba mais <ion-icon name="arrow-forward"></ion-icon></span>
+          </div>
+        </a>
+      }
+    </div>
+  </div>
+</section>
+
+<!-- ===== SOBRE ===== -->
+<section class="secao sobre">
+  <div class="container sobre-grid">
+    <div class="sobre-foto" appReveal>
+      <img src="studio.jpeg" alt="Sala de atendimento do Studio Dai Raupp" loading="lazy">
+    </div>
+    <div class="sobre-texto" appReveal>
+      <span class="eyebrow">Sobre o studio</span>
+      <h2>Grandes histórias podem começar <em>em casa</em></h2>
+      <p>
+        Propósito não precisa de grandes estruturas. O Studio Dai Raupp é um espaço reservado e
+        acolhedor, criado para que cada atendimento aconteça com calma, atenção e respeito à sua história.
+      </p>
+      <p>
+        Aqui, cada procedimento começa com uma conversa: entender o que você quer, avaliar a sua pele
+        e montar o caminho certo até o resultado.
+      </p>
+      <span class="assinatura">Dai Raupp</span>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 7 FATORES ===== -->
+<section class="secao fatores">
+  <div class="container">
+    <div class="secao-titulo" appReveal>
+      <span class="eyebrow">Remoção de tatuagem</span>
+      <h2>7 fatores que <em>influenciam</em> no resultado</h2>
+      <p>Cada tatuagem é única. Por isso a avaliação é o primeiro passo do tratamento.</p>
+    </div>
+
+    <ol class="fatores-grid">
+      @for (f of fatores; track f.titulo; let i = $index) {
+        <li class="fator" appReveal>
+          <span class="numero">{{ i + 1 }}</span>
+          <h3>{{ f.titulo }}</h3>
+          <p>{{ f.texto }}</p>
+        </li>
+      }
+      <li class="fator fator-cta" appReveal>
+        <h3>Quantas sessões a sua precisa?</h3>
+        <a class="btn btn-dourado btn-sm" [href]="whatsappTatuagem" target="_blank" rel="noopener">
+          Descubra na avaliação
+        </a>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<!-- ===== RESULTADO ===== -->
+<section class="secao">
+  <div class="container resultado-grid">
+    <div class="resultado-texto" appReveal>
+      <span class="eyebrow">Resultado real</span>
+      <h2>Autoestima <em>inabalável</em></h2>
+      <p>
+        Remoção de micropigmentação de sobrancelha: o pigmento azulado deu lugar a um olhar mais leve
+        e natural. Antes em cima, depois embaixo.
+      </p>
+      <a class="btn btn-contorno" [routerLink]="['/procedimentos']" fragment="remocao-sobrancelha">
+        Conhecer o procedimento <ion-icon name="arrow-forward"></ion-icon>
+      </a>
+    </div>
+    <div class="resultado-foto" appReveal>
+      <img src="sobrancelha.jpeg" alt="Antes e depois da remoção de micropigmentação de sobrancelha" loading="lazy">
+    </div>
+  </div>
+</section>
+
+<!-- ===== CTA FINAL ===== -->
+<section class="cta">
+  <div class="container cta-conteudo" appReveal>
+    <span class="eyebrow">Vamos conversar?</span>
+    <h2>Sua tatuagem ainda conversa com o <em>seu visual</em>?</h2>
+    <p>Agende uma avaliação e descubra o melhor caminho para o resultado que você quer.</p>
+    <a class="btn btn-dourado" [href]="whatsapp" target="_blank" rel="noopener">
+      <ion-icon name="logo-whatsapp"></ion-icon> Agendar pelo WhatsApp
+    </a>
+  </div>
+</section>

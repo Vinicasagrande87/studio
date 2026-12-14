@@ -1,23 +1,105 @@
-<header>
-  <nav>
-    <button routerLink="/home">Inicio</button>
-    <button routerLink="/produtos">Produtos</button>
-    <button routerLink="/procedimentos">Procedimentos</button>
-  </nav>
+<ion-app>
+  <!-- Menu lateral do celular -->
+  <ion-menu contentId="main-content" side="end">
+    <ion-content class="menu">
+      <div class="menu-topo">
+        <img src="logo-studio.png" alt="" class="menu-logo">
+        <span class="marca">Studio Dai Raupp</span>
+        <span class="menu-sub">Remoção a laser · Regeneração dos fios</span>
+      </div>
 
-  <nav class="social-nav">
-  <a href="https://wa.me/5551989205206" target="_blank" class="social-link" title="WhatsApp">
-    <img src="logo_whats.png" alt="WhatsApp" style="width: 30px; height: 30px;">
-  </a>
-</nav>
-      <h1> Studio Dai Raupp</h1>
-  
-</header>
+      <ion-list lines="none">
+        @for (link of links; track link.rota) {
+          <ion-menu-toggle [autoHide]="false">
+            <ion-item [routerLink]="link.rota" routerLinkActive="ativo" button detail="false">
+              <ion-icon slot="start" [name]="link.icone"></ion-icon>
+              <ion-label>{{ link.titulo }}</ion-label>
+            </ion-item>
+          </ion-menu-toggle>
+        }
+      </ion-list>
 
-<main>
-  <router-outlet></router-outlet>
-</main>
+      <div class="menu-rodape">
+        <a class="btn btn-vinho btn-bloco" [href]="whatsapp" target="_blank" rel="noopener">
+          <ion-icon name="logo-whatsapp"></ion-icon> Agendar avaliação
+        </a>
+        <a class="menu-insta" [href]="instagram" target="_blank" rel="noopener">
+          <ion-icon name="logo-instagram"></ion-icon> {{ instagramUsuario }}
+        </a>
+      </div>
+    </ion-content>
+  </ion-menu>
 
-<footer class="footer-studio">
-  <p>&copy; 2026 Studio Dai Raupp. Todos os direitos reservados.</p>
-</footer>
+  <div class="ion-page" id="main-content">
+    <ion-header class="ion-no-border">
+      <ion-toolbar>
+        <a routerLink="/home" slot="start" class="marca-link" aria-label="Página inicial">
+          <img src="logo-studio.png" alt="" class="logo">
+          <span class="marca">Studio Dai Raupp</span>
+        </a>
+
+        <nav slot="end" class="nav-desktop ion-hide-md-down">
+          @for (link of links; track link.rota) {
+            <a [routerLink]="link.rota" routerLinkActive="ativo">{{ link.titulo }}</a>
+          }
+          <a class="btn btn-vinho btn-sm" [href]="whatsapp" target="_blank" rel="noopener">
+            Agendar avaliação
+          </a>
+        </nav>
+
+        <ion-buttons slot="end" class="ion-hide-md-up">
+          <ion-menu-button></ion-menu-button>
+        </ion-buttons>
+      </ion-toolbar>
+    </ion-header>
+
+    <ion-content>
+      <router-outlet />
+
+      <footer class="rodape">
+        <div class="rodape-grid">
+          <div class="rodape-marca">
+            <img src="logo-studio.png" alt="" class="rodape-logo">
+            <span class="marca">Studio Dai Raupp</span>
+            <p>Remoção de tatuagem e micropigmentação a laser e regeneração dos fios, com atendimento individual e cuidado em cada detalhe.</p>
+          </div>
+
+          <div>
+            <h4>Navegação</h4>
+            <ul>
+              @for (link of links; track link.rota) {
+                <li><a [routerLink]="link.rota">{{ link.titulo }}</a></li>
+              }
+            </ul>
+          </div>
+
+          <div>
+            <h4>Contato</h4>
+            <ul>
+              <li>
+                <a [href]="whatsapp" target="_blank" rel="noopener">
+                  <ion-icon name="logo-whatsapp"></ion-icon> {{ whatsappExibicao }}
+                </a>
+              </li>
+              <li>
+                <a [href]="instagram" target="_blank" rel="noopener">
+                  <ion-icon name="logo-instagram"></ion-icon> {{ instagramUsuario }}
+                </a>
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="rodape-base">
+          &copy; {{ ano }} Studio Dai Raupp. Todos os direitos reservados.
+        </div>
+      </footer>
+
+      <ion-fab slot="fixed" vertical="bottom" horizontal="end">
+        <ion-fab-button class="fab-whats" [href]="whatsapp" target="_blank" rel="noopener" aria-label="Falar no WhatsApp">
+          <ion-icon name="logo-whatsapp"></ion-icon>
+        </ion-fab-button>
+      </ion-fab>
+    </ion-content>
+  </div>
+</ion-app>

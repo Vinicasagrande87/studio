@@ -1,61 +1,252 @@
-header {
+/* ===== Header ===== */
+ion-toolbar {
+  --background: rgba(250, 246, 241, 0.92);
+  --border-width: 0;
+  --min-height: 76px;
+  --padding-start: 20px;
+  --padding-end: 20px;
+  border-bottom: 1px solid rgba(197, 160, 89, 0.35);
+  backdrop-filter: blur(8px);
+}
+
+.marca-link {
   display: flex;
-  justify-content: flex-start; /* Alinha os itens à esquerda */
-  text-align: left;           /* Garante alinhamento de texto à esquerda */
-  padding: 20px;              /* Adicione um espaçamento para não ficar colado na borda */
-  background-color: white;
+  align-items: center;
+  gap: 12px;
+  text-decoration: none;
 }
 
-header nav button {
-  background: none;
-  border: none;
-  cursor: pointer;
-  font-size: 16px;
-  padding: 10px;
-  color: #333;
-  transition: color 0.3s;
+.logo {
+  height: 46px;
+  width: 46px;
 }
 
-header nav button:hover {
-  color: #000;
-  text-decoration: underline;
+.marca {
+  font-family: var(--fonte-titulo);
+  font-size: 1.6rem;
+  font-weight: 600;
+  color: var(--vinho-escuro);
+  letter-spacing: 0.01em;
 }
 
-header h1 {
-  position: absolute; /* Tira o elemento do fluxo do flex */
-  left: 50%;          /* Move para 50% da largura da tela */
-  transform: translateX(-50%); /* Puxa ele para trás na metade do tamanho dele para centralizar perfeitamente */
-  margin: 0;
-  font-size: 3rem; /* Ajuste o tamanho conforme necessário */
-  color: #333;
+.nav-desktop {
+  display: flex;
+  align-items: center;
+  gap: 32px;
 }
 
-.footer-studio {
-  position: fixed;
+.nav-desktop a:not(.btn) {
+  position: relative;
+  color: var(--texto);
+  text-decoration: none;
+  font-size: 0.92rem;
+  font-weight: 400;
+  padding: 6px 0;
+  transition: color 0.2s;
+}
+
+.nav-desktop a:not(.btn)::after {
+  content: '';
+  position: absolute;
+  left: 0;
   bottom: 0;
-  width: 100%;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  background-color: white;
+  width: 0;
+  height: 1px;
+  background: var(--dourado);
+  transition: width 0.3s ease;
 }
 
-.social-nav {
-  justify-content: flex-end;
+.nav-desktop a:not(.btn):hover,
+.nav-desktop a.ativo {
+  color: var(--vinho);
 }
-/* No seu app.component.css */
-.whatsapp-link {
-  margin-left: auto; /* Empurra o ícone para a direita */
+
+.nav-desktop a:not(.btn):hover::after,
+.nav-desktop a.ativo::after {
+  width: 100%;
+}
+
+ion-menu-button {
+  --color: var(--vinho);
+}
+
+/* ===== Menu do celular ===== */
+.menu {
+  --background: var(--creme);
+}
+
+.menu-topo {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: 48px 20px 28px;
+  background: linear-gradient(160deg, var(--vinho), var(--vinho-escuro));
+}
+
+.menu-topo .marca {
+  color: #fff;
+  margin-top: 12px;
+}
+
+.menu-logo {
+  width: 72px;
+  height: 72px;
+}
+
+.menu-sub {
+  font-size: 0.7rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--dourado-claro);
+  margin-top: 6px;
+}
+
+.menu ion-list {
+  background: transparent;
+  padding: 16px 12px;
+}
+
+.menu ion-item {
+  --background: transparent;
+  --border-radius: 12px;
+  --color: var(--texto);
+  font-size: 1rem;
+  margin-bottom: 4px;
+}
+
+.menu ion-item ion-icon {
+  color: var(--dourado);
+}
+
+.menu ion-item.ativo {
+  --background: var(--nude);
+  --color: var(--vinho);
+  font-weight: 500;
+}
+
+.menu-rodape {
+  padding: 8px 24px 32px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 18px;
+}
+
+.menu-insta {
   display: flex;
   align-items: center;
+  gap: 8px;
+  color: var(--vinho);
+  text-decoration: none;
+  font-size: 0.9rem;
 }
-.social-nav img {
-  width: 30px;
-  height: 30px;
+
+/* ===== Rodapé ===== */
+.rodape {
+  background: var(--vinho-escuro);
+  color: rgba(255, 255, 255, 0.8);
+  padding: 64px 20px 0;
 }
-.social-nav {
-  display: flex;
+
+.rodape-grid {
+  max-width: 1120px;
+  margin: 0 auto;
+  display: grid;
+  gap: 40px;
+  grid-template-columns: 1fr;
+}
+
+@media (min-width: 768px) {
+  .rodape-grid {
+    grid-template-columns: 2fr 1fr 1fr;
+  }
+}
+
+.rodape-marca .marca {
+  display: block;
+  color: #fff;
+  margin: 14px 0 8px;
+}
+
+.rodape-marca p {
+  color: rgba(255, 255, 255, 0.65);
+  font-size: 0.9rem;
+  max-width: 360px;
+}
+
+.rodape-logo {
+  width: 64px;
+  height: 64px;
+}
+
+.rodape h4 {
+  font-family: var(--fonte-texto);
+  font-size: 0.75rem;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: var(--dourado);
+  margin: 0 0 18px;
+}
+
+.rodape ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.rodape li {
+  margin-bottom: 12px;
+}
+
+.rodape li a {
+  display: inline-flex;
   align-items: center;
-  justify-content: flex-end;
-  margin-left: auto; /* empurra tudo para a direita */
+  gap: 8px;
+  color: rgba(255, 255, 255, 0.85);
+  text-decoration: none;
+  font-size: 0.92rem;
+  transition: color 0.2s;
+}
+
+.rodape li a:hover {
+  color: var(--dourado-claro);
+}
+
+.rodape-base {
+  max-width: 1120px;
+  margin: 48px auto 0;
+  padding: 22px 0 90px;
+  border-top: 1px solid rgba(197, 160, 89, 0.25);
+  font-size: 0.8rem;
+  color: rgba(255, 255, 255, 0.5);
+  text-align: center;
+}
+
+/* ===== Botão flutuante do WhatsApp ===== */
+.fab-whats {
+  --background: #25d366;
+  --background-hover: #1ebe5a;
+  --background-activated: #1ebe5a;
+  --color: #fff;
+  --box-shadow: 0 8px 24px rgba(37, 211, 102, 0.45);
+  font-size: 1.6rem;
+}
+
+/* ===== Celular ===== */
+@media (max-width: 575px) {
+  ion-toolbar {
+    --min-height: 64px;
+    --padding-start: 14px;
+    --padding-end: 8px;
+  }
+
+  .logo {
+    height: 38px;
+    width: 38px;
+  }
+
+  .marca-link .marca {
+    font-size: 1.3rem;
+  }
 }

@@ -1,17 +1,181 @@
-body{
-    background-color: #dcd0c6;
+/* CSS base do Ionic */
+@import "@ionic/angular/css/core.css";
+@import "@ionic/angular/css/normalize.css";
+@import "@ionic/angular/css/structure.css";
+@import "@ionic/angular/css/typography.css";
+@import "@ionic/angular/css/padding.css";
+@import "@ionic/angular/css/flex-utils.css";
+@import "@ionic/angular/css/text-alignment.css";
+@import "@ionic/angular/css/display.css";
+
+/* ===== Identidade visual do studio ===== */
+:root {
+  --vinho: #7a1f35;
+  --vinho-escuro: #4f1525;
+  --dourado: #c5a059;
+  --dourado-claro: #e6d3a3;
+  --nude: #efe4d8;
+  --creme: #faf6f1;
+  --texto: #3b2b2b;
+  --texto-suave: #6e5d58;
+  --sombra: 0 12px 32px rgba(79, 21, 37, 0.1);
+
+  --fonte-titulo: 'Cormorant Garamond', Georgia, serif;
+  --fonte-texto: 'Poppins', system-ui, sans-serif;
+
+  --ion-font-family: var(--fonte-texto);
+  --ion-background-color: var(--creme);
+  --ion-text-color: var(--texto);
+
+  --ion-color-primary: #7a1f35;
+  --ion-color-primary-rgb: 122, 31, 53;
+  --ion-color-primary-contrast: #ffffff;
+  --ion-color-primary-contrast-rgb: 255, 255, 255;
+  --ion-color-primary-shade: #6b1b2f;
+  --ion-color-primary-tint: #873549;
 }
 
-  header{
-    border-bottom: 1px solid #e0dcd8;
-    background: linear-gradient(180deg, #f7f4f0 0%, #edeae6 100%);
-    padding: 10px 40px;
-  }
+/* ===== Tipografia ===== */
+h1, h2, h3 {
+  font-family: var(--fonte-titulo);
+  font-weight: 500;
+  color: var(--vinho-escuro);
+  line-height: 1.1;
+  margin-top: 0;
+}
 
-  footer{background: linear-gradient(0deg, #f7f4f0 0%, #edeae6 100%);
-  padding: 1px;
-  border-top: 1px solid #e0dcd8;
-  position: fixed;
-  bottom: 0;
-  width: 101%;
+h1 em, h2 em, h3 em {
+  color: var(--vinho);
+  font-style: italic;
+}
+
+p {
+  line-height: 1.75;
+  color: var(--texto-suave);
+}
+
+.eyebrow {
+  display: inline-block;
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--dourado);
+  margin-bottom: 14px;
+}
+
+/* ===== Layout ===== */
+.secao {
+  padding: 80px 20px;
+}
+
+.container {
+  max-width: 1120px;
+  margin: 0 auto;
+}
+
+.secao-titulo {
+  text-align: center;
+  max-width: 640px;
+  margin: 0 auto 48px;
+}
+
+.secao-titulo h2 {
+  font-size: clamp(2rem, 4.5vw, 3rem);
+  margin-bottom: 12px;
+}
+
+@media (max-width: 767px) {
+  .secao {
+    padding: 56px 20px;
   }
+}
+
+/* ===== Botões ===== */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 14px 30px;
+  border-radius: 999px;
+  border: 1px solid transparent;
+  font-family: var(--fonte-texto);
+  font-size: 0.92rem;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  text-decoration: none;
+  cursor: pointer;
+  transition: transform 0.25s ease, box-shadow 0.25s ease, background 0.25s ease, color 0.25s ease;
+}
+
+.btn:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--sombra);
+}
+
+.btn ion-icon {
+  font-size: 1.15rem;
+}
+
+.btn-vinho {
+  background: var(--vinho);
+  color: #fff;
+}
+
+.btn-vinho:hover {
+  background: var(--vinho-escuro);
+}
+
+.btn-dourado {
+  background: var(--dourado);
+  color: var(--vinho-escuro);
+}
+
+.btn-dourado:hover {
+  background: var(--dourado-claro);
+}
+
+.btn-contorno {
+  background: transparent;
+  border-color: var(--vinho);
+  color: var(--vinho);
+}
+
+.btn-contorno:hover {
+  background: var(--vinho);
+  color: #fff;
+}
+
+.btn-sm {
+  padding: 10px 22px;
+  font-size: 0.85rem;
+}
+
+.btn-bloco {
+  width: 100%;
+}
+
+/* ===== Animação ao rolar ===== */
+.reveal {
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity 0.8s ease, transform 0.8s ease;
+}
+
+.reveal.visivel {
+  opacity: 1;
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
+
+img {
+  max-width: 100%;
+}
