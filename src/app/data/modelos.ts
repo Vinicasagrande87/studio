@@ -73,6 +73,21 @@ export interface Procedimento {
   ordem?: number;
 }
 
+/** Campanha promocional, sem preço. Datas no formato AAAA-MM-DD, ambas inclusive. */
+export interface Campanha {
+  id: string;
+  titulo: string;
+  texto: string;
+  imagem: string;
+  selo: string;
+  mensagem: string;
+  data_inicio: string;
+  data_fim: string;
+  ativo: boolean;
+  /** Ids dos procedimentos ligados. */
+  procedimentos: string[];
+}
+
 export interface Pergunta {
   id?: string;
   pergunta: string;

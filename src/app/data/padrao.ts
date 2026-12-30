@@ -1,6 +1,6 @@
 // Conteúdo padrão: usado enquanto o Supabase carrega ou se ele estiver fora do ar.
 // É o mesmo conteúdo de supabase/seed.sql.
-import { ConteudoHome, ConteudoSeo, Contato, Fator, Paginas, Pergunta, Procedimento } from './modelos';
+import { Campanha, ConteudoHome, ConteudoSeo, Contato, Fator, Paginas, Pergunta, Procedimento } from './modelos';
 
 /** Mostrado na página Localização enquanto o endereço não é preenchido no painel. */
 export const ENDERECO_PADRAO = 'Rua Vereador Adão Santos, 1844. Bairro São José, Canoas/RS';
@@ -165,6 +165,9 @@ export const PROCEDIMENTOS_PADRAO: Procedimento[] = [
     mensagem: 'Olá, Dai! Vim pelo site e gostaria de uma avaliação para tratamento capilar.',
   },
 ];
+
+/** Sem campanhas por padrão: se o banco não responder, é melhor não anunciar uma promoção vencida. */
+export const CAMPANHAS_PADRAO: Campanha[] = [];
 
 export const FATORES_PADRAO: Fator[] = [
   { titulo: 'Cor', texto: 'Algumas cores respondem mais rápido ao laser do que outras.' },
