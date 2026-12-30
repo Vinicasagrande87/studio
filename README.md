@@ -7,6 +7,7 @@ O conteúdo do site pode ser atualizado pela própria administradora em um paine
 ## O que o site tem
 
 - **Home** com apresentação da Dai, diferenciais, procedimentos em destaque, antes/depois e chamada para agendamento
+- **Campanhas promocionais**, sem preço, com período definido: aparecem na Home e nos cards dos procedimentos ligados e somem sozinhas
 - **Página de procedimentos** com galeria, indicações, perguntas frequentes e agendamento por procedimento
 - **Página de localização** com endereço, mapa e rota
 - **Página de produtos** (em breve) e página 404 personalizada

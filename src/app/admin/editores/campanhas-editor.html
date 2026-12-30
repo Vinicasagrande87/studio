@@ -1,0 +1,108 @@
+@if (estado() === 'pronto') {
+  <section class="admin-cartao">
+    <h2>Campanhas</h2>
+    <p class="ajuda">
+      Aparecem no topo da página inicial, do primeiro ao último dia, e somem sozinhas depois. Não coloque preços:
+      use o selo para o desconto e combine os valores pelo WhatsApp.
+    </p>
+
+    @for (c of itens; track c.id; let i = $index, primeiro = $first, ultimo = $last) {
+      @let s = situacao(c);
+      <div class="item-lista">
+        <div class="item-topo">
+          <strong>{{ c.titulo || 'Nova campanha' }} <span class="situacao {{ s.classe }}">{{ s.texto }}</span></strong>
+          <div class="item-acoes">
+            <button class="btn-icone" type="button" title="Subir" [disabled]="primeiro" (click)="mover(itens, i, -1)">
+              <ion-icon name="arrow-up"></ion-icon>
+            </button>
+            <button class="btn-icone" type="button" title="Descer" [disabled]="ultimo" (click)="mover(itens, i, 1)">
+              <ion-icon name="arrow-down"></ion-icon>
+            </button>
+            <button class="btn-icone perigo" type="button" title="Excluir" (click)="remover(i)">
+              <ion-icon name="trash-outline"></ion-icon>
+            </button>
+          </div>
+        </div>
+
+        <label class="opcao">
+          <input type="checkbox" [(ngModel)]="c.ativo"> Campanha ativa (desmarque para pausar)
+        </label>
+
+        <div class="campos-2">
+          <div>
+            <div class="campo">
+              <label [for]="'camp-titulo-' + c.id">Título</label>
+              <input [id]="'camp-titulo-' + c.id" [(ngModel)]="c.titulo" placeholder="Mês da remoção a laser">
+            </div>
+            <div class="campo">
+              <label [for]="'camp-texto-' + c.id">Texto</label>
+              <textarea rows="3" [id]="'camp-texto-' + c.id" [(ngModel)]="c.texto"></textarea>
+            </div>
+            <div class="campo">
+              <label [for]="'camp-selo-' + c.id">Selo</label>
+              <input [id]="'camp-selo-' + c.id" [(ngModel)]="c.selo" maxlength="24" placeholder="20% OFF">
+              <small>Opcional. Aparece no banner e no card dos procedimentos ligados.</small>
+            </div>
+          </div>
+          <app-imagem-campo rotulo="Foto (opcional)" [(valor)]="c.imagem" />
+        </div>
+
+        <div class="campos-2">
+          <div class="campo">
+            <label [for]="'camp-inicio-' + c.id">Primeiro dia</label>
+            <input type="date" [id]="'camp-inicio-' + c.id" [(ngModel)]="c.data_inicio">
+          </div>
+          <div class="campo">
+            <label [for]="'camp-fim-' + c.id">Último dia</label>
+            <input type="date" [id]="'camp-fim-' + c.id" [min]="c.data_inicio" [(ngModel)]="c.data_fim">
+          </div>
+        </div>
+
+        <div class="campo">
+          <label [for]="'camp-mensagem-' + c.id">Mensagem do WhatsApp</label>
+          <textarea
+            rows="2"
+            [id]="'camp-mensagem-' + c.id"
+            [(ngModel)]="c.mensagem"
+            placeholder="Olá, Dai! Vi a campanha no site e quero saber mais."></textarea>
+          <small>Se ficar vazia, usa a mensagem padrão da aba "Contato e páginas".</small>
+        </div>
+
+        @if (procedimentos().length) {
+          <fieldset class="opcoes">
+            <legend>Procedimentos da campanha (opcional)</legend>
+            @for (p of procedimentos(); track p.id) {
+              <label class="opcao">
+                <input
+                  type="checkbox"
+                  [checked]="c.procedimentos.includes(p.id)"
+                  (change)="alternarProcedimento(c, p.id)">
+                {{ p.titulo }}
+              </label>
+            }
+          </fieldset>
+        }
+      </div>
+    }
+
+    <button class="btn-adicionar" type="button" (click)="adicionar()">
+      <ion-icon name="add-outline"></ion-icon> Adicionar campanha
+    </button>
+  </section>
+
+  <div class="barra-salvar">
+    <button class="btn btn-vinho" type="button" [disabled]="salvando() || admin.enviandoFoto()" (click)="salvar()">
+      {{ salvando() ? 'Salvando...' : admin.enviandoFoto() ? 'Enviando foto...' : 'Salvar campanhas' }}
+    </button>
+  </div>
+} @else {
+  <section class="admin-cartao">
+    <h2>Campanhas</h2>
+    @if (estado() === 'carregando') {
+      <p>Carregando as campanhas...</p>
+    } @else {
+      <p class="ajuda">Não foi possível carregar as campanhas. As outras abas continuam funcionando.</p>
+      <button class="btn btn-vinho" type="button" (click)="carregar()">Tentar de novo</button>
+    }
+  </section>
+}

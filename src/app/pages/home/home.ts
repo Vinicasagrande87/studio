@@ -16,7 +16,16 @@ export class Home {
 
   protected readonly home = this.conteudo.home;
   protected readonly contato = this.conteudo.contato;
-  protected readonly procedimentos = this.conteudo.procedimentos;
+  protected readonly campanhas = computed(() =>
+    this.conteudo.campanhas().map((c) => ({ ...c, whatsapp: this.conteudo.linkWhatsapp(c.mensagem) })),
+  );
+  /** Cada procedimento com a primeira campanha no ar ligada a ele, se houver. */
+  protected readonly procedimentos = computed(() =>
+    this.conteudo.procedimentos().map((p) => ({
+      ...p,
+      campanha: this.campanhas().find((c) => !!p.id && c.procedimentos.includes(p.id)),
+    })),
+  );
   protected readonly fatores = this.conteudo.fatores;
 
   protected readonly whatsapp = computed(() => this.conteudo.linkWhatsapp());

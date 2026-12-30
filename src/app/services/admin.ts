@@ -1,7 +1,8 @@
 import { Injectable, computed, inject, signal } from '@angular/core';
 import { ToastController } from '@ionic/angular';
 import { BUCKET_IMAGENS, supabase } from '../shared/supabase';
-import { Conteudo } from './conteudo';
+import { Campanha } from '../data/modelos';
+import { COLUNAS_CAMPANHA, Conteudo, lerCampanha } from './conteudo';
 
 /** JPEG é usado na prévia de link, que nem todo aplicativo mostra em WebP. */
 export type FormatoImagem = 'image/webp' | 'image/jpeg';
@@ -62,6 +63,56 @@ export class Admin {
     }
 
     return this.conteudo.carregar();
+  }
+
+  /** Todas as campanhas, inclusive agendadas, encerradas e pausadas. */
+  async listarCampanhas(): Promise<Campanha[]> {
+    const { data, error } = await supabase.from('campanhas').select(COLUNAS_CAMPANHA).order('ordem');
+    if (error) throw new Error(`Erro ao carregar as campanhas: ${error.message}`);
+    return data.map(lerCampanha);
+  }
+
+  /**
+   * Salva as campanhas e suas ligações com procedimentos. Primeiro grava tudo e só depois exclui:
+   * se algo falhar no meio, nada se perde e basta salvar de novo.
+   */
+  async salvarCampanhas(campanhas: Campanha[], originais: Campanha[]): Promise<void> {
+    const verificar = ({ error }: { error: { message: string } | null }) => {
+      if (error) throw new Error(`Erro ao salvar as campanhas: ${error.message}`);
+    };
+
+    if (campanhas.length) {
+      const linhas = campanhas.map(({ procedimentos: _procedimentos, ...c }, ordem) => ({ ...c, ordem }));
+      verificar(await supabase.from('campanhas').upsert(linhas));
+    }
+
+    const ligacoes = campanhas.flatMap((c) =>
+      c.procedimentos.map((procedimento_id) => ({ campanha_id: c.id, procedimento_id })),
+    );
+    if (ligacoes.length) {
+      verificar(await supabase.from('campanha_procedimentos').upsert(ligacoes, { ignoreDuplicates: true }));
+    }
+
+    const atuais = new Map(campanhas.map((c) => [c.id, c]));
+    for (const original of originais) {
+      const desligar = original.procedimentos.filter(
+        (id) => atuais.has(original.id) && !atuais.get(original.id)!.procedimentos.includes(id),
+      );
+      if (!desligar.length) continue;
+      verificar(
+        await supabase
+          .from('campanha_procedimentos')
+          .delete()
+          .eq('campanha_id', original.id)
+          .in('procedimento_id', desligar),
+      );
+    }
+
+    // As ligações das campanhas excluídas somem junto (on delete cascade)
+    const excluir = originais.map((c) => c.id).filter((id) => !atuais.has(id));
+    if (excluir.length) verificar(await supabase.from('campanhas').delete().in('id', excluir));
+
+    await this.conteudo.carregar();
   }
 
   /** Envia uma foto (reduzida para no máximo 1600px) e devolve a URL pública. */

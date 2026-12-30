@@ -1,5 +1,30 @@
 @let h = home();
 
+<!-- ===== CAMPANHAS (só as que estão no ar) ===== -->
+@if (campanhas().length) {
+  <aside class="campanhas" aria-label="Campanhas">
+    @for (c of campanhas(); track c.id) {
+      <div class="container campanha" [class.com-foto]="c.imagem">
+        @if (c.imagem) {
+          <img class="campanha-foto" [src]="c.imagem" alt="">
+        }
+        <div>
+          @if (c.selo) {
+            <span class="campanha-selo">{{ c.selo }}</span>
+          }
+          <h2>{{ c.titulo }}</h2>
+          @if (c.texto) {
+            <p>{{ c.texto }}</p>
+          }
+        </div>
+        <a class="btn btn-dourado" [href]="c.whatsapp" target="_blank" rel="noopener">
+          <ion-icon name="logo-whatsapp"></ion-icon> Quero aproveitar
+        </a>
+      </div>
+    }
+  </aside>
+}
+
 <!-- ===== HERO ===== -->
 <section class="hero">
   <div class="container hero-grid">
@@ -72,16 +97,26 @@
 
     <div class="cards">
       @for (p of procedimentos(); track p.slug) {
-        <a class="card" [routerLink]="['/procedimentos']" [fragment]="p.slug" appReveal>
-          <div class="card-img">
-            <img [src]="p.imagem" [alt]="p.titulo" loading="lazy">
-          </div>
-          <div class="card-corpo">
-            <h3>{{ p.titulo }}</h3>
-            <p>{{ p.resumo }}</p>
-            <span class="card-link">Saiba mais <ion-icon name="arrow-forward"></ion-icon></span>
-          </div>
-        </a>
+        <div class="card" appReveal>
+          @if (p.campanha?.selo) {
+            <span class="campanha-selo">{{ p.campanha?.selo }}</span>
+          }
+          <a class="card-principal" [routerLink]="['/procedimentos']" [fragment]="p.slug">
+            <div class="card-img">
+              <img [src]="p.imagem" [alt]="p.titulo" loading="lazy">
+            </div>
+            <div class="card-corpo">
+              <h3>{{ p.titulo }}</h3>
+              <p>{{ p.resumo }}</p>
+              <span class="card-link">Saiba mais <ion-icon name="arrow-forward"></ion-icon></span>
+            </div>
+          </a>
+          @if (p.campanha; as c) {
+            <a class="btn btn-vinho btn-sm" [href]="c.whatsapp" target="_blank" rel="noopener">
+              <ion-icon name="logo-whatsapp"></ion-icon> Quero aproveitar
+            </a>
+          }
+        </div>
       }
     </div>
   </div>
