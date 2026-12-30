@@ -47,6 +47,17 @@ import { mensagemDeErro } from '../util';
     </section>
 
     <section class="admin-cartao">
+      <h2>Rodapé</h2>
+      <p class="ajuda">Aparece no fim de todas as páginas, embaixo do nome do studio.</p>
+
+      <div class="campo">
+        <label>Texto do rodapé</label>
+        <textarea rows="3" [(ngModel)]="paginas.rodapeTexto"></textarea>
+        <small>Se ficar vazio, não aparece no site.</small>
+      </div>
+    </section>
+
+    <section class="admin-cartao">
       <h2>Outras páginas</h2>
       <p class="ajuda">Use *asteriscos* nos títulos para o destaque em itálico.</p>
 

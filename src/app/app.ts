@@ -77,6 +77,7 @@ export class App {
   ];
 
   protected readonly contato = this.conteudo.contato;
+  protected readonly paginas = this.conteudo.paginas;
   protected readonly whatsapp = computed(() => this.conteudo.linkWhatsapp());
   protected readonly ano = new Date().getFullYear();
 

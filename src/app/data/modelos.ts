@@ -49,6 +49,7 @@ export interface Paginas {
   procedimentosTexto: string;
   produtosTitulo: string;
   produtosTexto: string;
+  rodapeTexto: string;
 }
 
 export interface Procedimento {
