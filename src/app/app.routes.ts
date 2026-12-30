@@ -9,10 +9,10 @@ import { adminGuard } from './services/auth';
 
 export const routes: Routes = [
   { path: '', redirectTo: 'home', pathMatch: 'full' },
-  { path: 'home', component: Home },
-  { path: 'produtos', component: Produtos },
-  { path: 'procedimentos', component: Procedimentos },
-  { path: 'localizacao', component: Localizacao },
+  { path: 'home', component: Home, data: { seo: 'home' } },
+  { path: 'produtos', component: Produtos, data: { seo: 'produtos' } },
+  { path: 'procedimentos', component: Procedimentos, data: { seo: 'procedimentos' } },
+  { path: 'localizacao', component: Localizacao, data: { seo: 'localizacao' } },
 
   // Painel da administradora (carregado só quando acessado)
   { path: 'admin/login', loadComponent: () => import('./admin/login/login').then((m) => m.Login) },

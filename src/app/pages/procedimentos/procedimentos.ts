@@ -1,4 +1,5 @@
-import { Component, ElementRef, computed, inject } from '@angular/core';
+import { isPlatformBrowser } from '@angular/common';
+import { Component, ElementRef, PLATFORM_ID, computed, inject } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { ActivatedRoute, RouterLink } from '@angular/router';
 import { IonAccordion, IonAccordionGroup, IonIcon, IonItem, IonLabel } from '@ionic/angular';
@@ -26,6 +27,7 @@ export class Procedimentos {
   protected readonly whatsapp = computed(() => this.conteudo.linkWhatsapp());
 
   constructor() {
+    if (!isPlatformBrowser(inject(PLATFORM_ID))) return;
     const el = inject<ElementRef<HTMLElement>>(ElementRef);
 
     // Rola até o procedimento quando o link vem com #fragmento

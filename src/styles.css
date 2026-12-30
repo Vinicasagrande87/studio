@@ -383,3 +383,46 @@ img {
   transform: none;
   box-shadow: none;
 }
+
+/* ===== Página pronta do servidor, antes de o Ionic carregar ===== */
+ion-menu:not(:defined) {
+  display: none;
+}
+
+ion-header:has(ion-toolbar:not(:defined)) {
+  background: var(--creme);
+}
+
+ion-toolbar:not(:defined) {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  box-sizing: border-box;
+  height: 64px;
+  padding: 0 14px;
+}
+
+ion-content:not(:defined) {
+  display: block;
+  flex: 1;
+  overflow-y: auto;
+}
+
+/* Reserva o lugar dos ícones para o texto não pular */
+ion-icon:not(:defined) {
+  display: inline-block;
+  width: 1em;
+  height: 1em;
+}
+
+ion-content:not(:defined) .flutuantes {
+  z-index: 10;
+  position: fixed;
+}
+
+@media (min-width: 768px) {
+  ion-toolbar:not(:defined) {
+    height: 76px;
+    padding: 0 20px;
+  }
+}

@@ -47,6 +47,7 @@
           [campos]="camposPerguntas" />
       </div>
       <div [hidden]="aba() !== 'contato'"><app-contato-editor /></div>
+      <div [hidden]="aba() !== 'seo'"><app-seo-editor /></div>
     </main>
   } @else {
     <main class="conteudo">
