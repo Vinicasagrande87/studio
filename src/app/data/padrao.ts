@@ -79,8 +79,9 @@ export const PAGINAS_PADRAO: Paginas = {
     'Em breve você vai encontrar aqui os produtos do studio. Enquanto isso, fale com a gente pelo WhatsApp para saber o que está disponível.',
 };
 
+/** A página Produtos começa escondida, até ser marcada na aba "Seções" do painel. */
 export const SECOES_PADRAO: Secoes = {
-  produtos: true,
+  produtos: false,
   diferenciais: true,
   procedimentos: true,
   sobre: true,

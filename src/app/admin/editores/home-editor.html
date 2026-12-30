@@ -188,7 +188,13 @@
         <textarea rows="4" [(ngModel)]="form.resultadoTexto"></textarea>
       </div>
     </div>
-    <app-imagem-campo rotulo="Foto do resultado" [(valor)]="form.resultadoFoto" />
+    <div>
+      <app-imagem-campo rotulo="Foto do resultado" [(valor)]="form.resultadoFoto" />
+      <p class="ajuda">
+        Use apenas fotos com autorização por escrito da cliente e confirme as regras de publicidade do seu conselho
+        profissional.
+      </p>
+    </div>
   </div>
 </section>
 
