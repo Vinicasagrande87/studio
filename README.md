@@ -12,7 +12,7 @@ A própria administradora edita textos, fotos e campanhas em um painel protegido
 - **Campanhas promocionais** com período definido: aparecem na Home e nos cards dos procedimentos ligados e somem sozinhas
 - **Procedimentos** com galeria, indicações, perguntas frequentes e agendamento por procedimento
 - **Localização** com endereço, mapa e rota
-- **Produtos** (em breve), que pode ser escondida pelo painel
+- **Produtos** (em breve), escondida até ser marcada na aba "Seções" do painel
 - **SEO:** páginas prontas do servidor, título e descrição por página, prévia de link no WhatsApp e no Instagram, sitemap e dados estruturados
 - **Layout responsivo**, com menu lateral no celular
 

@@ -3,17 +3,23 @@ import { provideRouter } from '@angular/router';
 import { RouterTestingHarness } from '@angular/router/testing';
 import { routes } from './app.routes';
 import { paginasPublicas } from './config';
+import { SECOES_PADRAO } from './data/padrao';
 import { Naoencontrada } from './pages/naoencontrada/naoencontrada';
 import { Produtos } from './pages/produtos/produtos';
 import { Conteudo } from './services/conteudo';
 
 describe('Página Produtos', () => {
-  async function abrir(visivel: boolean) {
+  async function abrir(visivel?: boolean) {
     TestBed.configureTestingModule({ providers: [provideRouter(routes)] });
-    TestBed.inject(Conteudo).secoes.update((s) => ({ ...s, produtos: visivel }));
+    if (visivel !== undefined) TestBed.inject(Conteudo).secoes.update((s) => ({ ...s, produtos: visivel }));
     const harness = await RouterTestingHarness.create('/produtos');
     return harness.routeDebugElement?.componentInstance;
   }
+
+  it('começa escondida', async () => {
+    expect(await abrir()).toBeInstanceOf(Naoencontrada);
+    expect(paginasPublicas(SECOES_PADRAO)).not.toContain('/produtos');
+  });
 
   it('abre quando está visível', async () => {
     expect(await abrir(true)).toBeInstanceOf(Produtos);
