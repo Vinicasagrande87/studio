@@ -4,14 +4,14 @@ import { Contato } from '../data/modelos';
 const DIAS = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'];
 const ABREVIACOES = ['seg', 'ter', 'qua', 'qui', 'sex', 'sab', 'dom'];
 const DIA = '(seg|ter|qua|qui|sex|sab|dom)[a-z]*(?:-feira)?';
-const HORA = '(\\d{1,2})(?:h|:)?(\\d{2})?h?';
+const HORA = '(\\d{1,2})(?:(?:hs?|:)(\\d{2})?(?:hs?)?)?';
 
 /**
  * Lê o horário digitado no painel, uma faixa por linha ("Seg a sex: 9h às 19h").
  * Linhas que não seguem esse formato são ignoradas: melhor omitir do que informar errado ao Google.
  */
 export function lerHorarios(texto: string): object[] {
-  const formato = new RegExp(`^${DIA}(?:\\s*(a|ate|e|-)\\s*${DIA})?\\s*:?\\s*(?:das\\s*)?${HORA}\\s*(?:as|a|ate|-)\\s*${HORA}$`);
+  const formato = new RegExp(`^${DIA}(?:\\s*(a|ate|e|-)\\s*${DIA})?\\s*:?\\s*(?:das\\s*)?${HORA}\\s*(?:as|a|ate|-)\\s*${HORA}\\s*[.;]?$`);
   return texto.split('\n').flatMap((linha) => {
     const limpa = linha.normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[–—]/g, '-').toLowerCase().trim();
     const m = formato.exec(limpa);

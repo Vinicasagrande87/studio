@@ -20,6 +20,13 @@ describe('lerHorarios', () => {
     ]);
   });
 
+  it('aceita "hs", dias no plural e ponto final', () => {
+    expect(lerHorarios('Seg a Sex: 13hs às 20hs.\nSábados: 9h às 16hs.')).toMatchObject([
+      { opens: '13:00', closes: '20:00' },
+      { dayOfWeek: ['Saturday'], opens: '09:00', closes: '16:00' },
+    ]);
+  });
+
   it('ignora o que não entende em vez de adivinhar', () => {
     expect(lerHorarios('Atendimento com hora marcada\nSeg a sex: 9h às 12h e 14h às 19h')).toEqual([]);
   });
