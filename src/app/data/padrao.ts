@@ -2,6 +2,9 @@
 // É o mesmo conteúdo de supabase/seed.sql.
 import { ConteudoHome, Contato, Fator, Paginas, Pergunta, Procedimento } from './modelos';
 
+/** Mostrado na página Localização enquanto o endereço não é preenchido no painel. */
+export const ENDERECO_PADRAO = 'Rua Vereador Adão Santos, 1844. Bairro São José, Canoas/RS';
+
 export const HOME_PADRAO: ConteudoHome = {
   heroEyebrow: 'Remoção a laser · Regeneração dos fios',
   heroTitulo: 'A beleza é atemporal, mas precisa *refletir quem você é*',

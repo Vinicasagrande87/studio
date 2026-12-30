@@ -73,6 +73,7 @@ export class App {
     { titulo: 'Início', rota: '/home', icone: 'home-outline' },
     { titulo: 'Procedimentos', rota: '/procedimentos', icone: 'sparkles-outline' },
     { titulo: 'Produtos', rota: '/produtos', icone: 'bag-handle-outline' },
+    { titulo: 'Localização', rota: '/localizacao', icone: 'location-outline' },
   ];
 
   protected readonly contato = this.conteudo.contato;

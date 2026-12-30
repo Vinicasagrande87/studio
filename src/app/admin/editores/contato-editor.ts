@@ -36,7 +36,7 @@ import { mensagemDeErro } from '../util';
         <div class="campo">
           <label>Endereço</label>
           <textarea rows="3" [(ngModel)]="contato.endereco"></textarea>
-          <small>Opcional. Se ficar vazio, não aparece no site.</small>
+          <small>Aparece no rodapé e na página Localização. Se ficar vazio, some do rodapé e a página mostra o endereço original.</small>
         </div>
         <div class="campo">
           <label>Horário de atendimento</label>

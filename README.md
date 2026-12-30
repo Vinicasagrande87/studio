@@ -8,6 +8,7 @@ O conteúdo do site pode ser atualizado pela própria administradora em um paine
 
 - **Home** com apresentação da Dai, diferenciais, procedimentos em destaque, antes/depois e chamada para agendamento
 - **Página de procedimentos** com galeria, indicações, perguntas frequentes e agendamento por procedimento
+- **Página de localização** com endereço, mapa e rota
 - **Página de produtos** (em breve) e página 404 personalizada
 - **Botões flutuantes** de WhatsApp e Instagram
 - **Layout responsivo** com menu lateral no celular e navegação no desktop
