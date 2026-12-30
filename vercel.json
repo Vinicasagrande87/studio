@@ -3,6 +3,6 @@
   "framework": "angular",
   "installCommand": "npm ci",
   "buildCommand": "npm run build",
-  "outputDirectory": "dist/edu-tech/browser",
+  "outputDirectory": "dist/studio-dai-raupp/browser",
   "rewrites": [{ "source": "/(.*)", "destination": "/index.html" }]
 }
