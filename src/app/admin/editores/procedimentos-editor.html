@@ -86,7 +86,7 @@
 </section>
 
 <div class="barra-salvar">
-  <button class="btn btn-vinho" type="button" [disabled]="salvando()" (click)="salvar()">
-    {{ salvando() ? 'Salvando...' : 'Salvar procedimentos' }}
+  <button class="btn btn-vinho" type="button" [disabled]="salvando() || admin.enviandoFoto()" (click)="salvar()">
+    {{ salvando() ? 'Salvando...' : admin.enviandoFoto() ? 'Enviando foto...' : 'Salvar procedimentos' }}
   </button>
 </div>

@@ -3,6 +3,7 @@ import { Home } from './pages/home/home';
 import { Produtos } from './pages/produtos/produtos';
 import { Procedimentos } from './pages/procedimentos/procedimentos';
 import { Naoencontrada } from './pages/naoencontrada/naoencontrada';
+import type { Painel } from './admin/painel/painel';
 import { adminGuard } from './services/auth';
 
 export const routes: Routes = [
@@ -20,6 +21,7 @@ export const routes: Routes = [
   {
     path: 'admin',
     canActivate: [adminGuard],
+    canDeactivate: [(painel: Painel) => painel.podeSair()],
     loadComponent: () => import('./admin/painel/painel').then((m) => m.Painel),
   },
 

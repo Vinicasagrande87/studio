@@ -11,7 +11,7 @@ export interface CampoLista {
   tipo: 'texto' | 'area';
 }
 
-type Item = Record<string, string> & { id?: string };
+type Item = Record<string, string> & { id: string };
 
 /** Editor genérico para listas simples (perguntas frequentes e fatores). */
 @Component({
@@ -76,6 +76,12 @@ export class ListaEditor implements OnInit {
   protected readonly salvando = signal(false);
   protected itens: Item[] = [];
   private idsOriginais: string[] = [];
+  private salvo = '';
+
+  /** Há edições que ainda não foram salvas? */
+  alterado(): boolean {
+    return JSON.stringify(this.itens) !== this.salvo;
+  }
 
   protected readonly mover = mover;
 
@@ -86,11 +92,16 @@ export class ListaEditor implements OnInit {
   private recarregar(): void {
     const fonte = this.tabela() === 'perguntas' ? this.conteudo.perguntas() : this.conteudo.fatores();
     this.itens = fonte.map(({ ordem: _ordem, ...resto }) => ({ ...resto }) as Item);
-    this.idsOriginais = this.itens.filter((i) => i.id).map((i) => i.id!);
+    this.marcarSalvo();
+  }
+
+  private marcarSalvo(): void {
+    this.idsOriginais = this.itens.map((i) => i.id);
+    this.salvo = JSON.stringify(this.itens);
   }
 
   protected adicionar(): void {
-    const novo: Item = {};
+    const novo = { id: crypto.randomUUID() } as Item;
     for (const campo of this.campos()) novo[campo.chave] = '';
     this.itens.push(novo);
   }
@@ -105,8 +116,12 @@ export class ListaEditor implements OnInit {
 
     this.salvando.set(true);
     try {
-      await this.admin.salvarLista(this.tabela(), validos, this.idsOriginais);
-      this.recarregar();
+      if (await this.admin.salvarLista(this.tabela(), validos, this.idsOriginais)) {
+        this.recarregar();
+      } else {
+        this.itens = validos;
+        this.marcarSalvo();
+      }
       await this.admin.avisar('Alterações salvas!');
     } catch (e) {
       await this.admin.avisar(mensagemDeErro(e), 'erro');
