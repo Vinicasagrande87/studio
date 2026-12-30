@@ -15,6 +15,7 @@ export class Home {
   private readonly conteudo = inject(Conteudo);
 
   protected readonly home = this.conteudo.home;
+  protected readonly secoes = this.conteudo.secoes;
   protected readonly contato = this.conteudo.contato;
   protected readonly campanhas = computed(() =>
     this.conteudo.campanhas().map((c) => ({ ...c, whatsapp: this.conteudo.linkWhatsapp(c.mensagem) })),

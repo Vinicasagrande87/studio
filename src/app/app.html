@@ -10,7 +10,7 @@
       </div>
 
       <ion-list lines="none">
-        @for (link of links; track link.rota) {
+        @for (link of links(); track link.rota) {
           <ion-menu-toggle [autoHide]="false">
             <ion-item [routerLink]="link.rota" routerLinkActive="ativo" button detail="false">
               <ion-icon slot="start" [name]="link.icone"></ion-icon>
@@ -43,7 +43,7 @@
           </a>
 
           <nav slot="end" class="nav-desktop ion-hide-lg-down">
-            @for (link of links; track link.rota) {
+            @for (link of links(); track link.rota) {
               <a [routerLink]="link.rota" routerLinkActive="ativo">{{ link.titulo }}</a>
             }
             <a class="btn btn-vinho btn-sm" [href]="whatsapp()" target="_blank" rel="noopener">
@@ -75,7 +75,7 @@
             <div>
               <h4>Navegação</h4>
               <ul>
-                @for (link of links; track link.rota) {
+                @for (link of links(); track link.rota) {
                   <li><a [routerLink]="link.rota">{{ link.titulo }}</a></li>
                 }
               </ul>

@@ -45,12 +45,16 @@ import { Seo } from './services/seo';
 export class App {
   private readonly conteudo = inject(Conteudo);
 
-  protected readonly links = [
+  private readonly todosLinks = [
     { titulo: 'Início', rota: '/home', icone: 'home-outline' },
     { titulo: 'Procedimentos', rota: '/procedimentos', icone: 'sparkles-outline' },
     { titulo: 'Produtos', rota: '/produtos', icone: 'bag-handle-outline' },
     { titulo: 'Localização', rota: '/localizacao', icone: 'location-outline' },
   ];
+  /** Menu e rodapé, sem a página Produtos quando ela está escondida. */
+  protected readonly links = computed(() =>
+    this.todosLinks.filter((l) => l.rota !== '/produtos' || this.conteudo.secoes().produtos),
+  );
 
   protected readonly contato = this.conteudo.contato;
   protected readonly paginas = this.conteudo.paginas;

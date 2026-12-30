@@ -1,6 +1,6 @@
 import { Injectable, PLATFORM_ID, TransferState, inject, makeStateKey, signal } from '@angular/core';
 import { isPlatformServer } from '@angular/common';
-import { Campanha, ConteudoHome, ConteudoSeo, Contato, Fator, Paginas, Pergunta, Procedimento } from '../data/modelos';
+import { Campanha, ConteudoHome, ConteudoSeo, Contato, Fator, Paginas, Pergunta, Procedimento, Secoes } from '../data/modelos';
 import {
   CAMPANHAS_PADRAO,
   CONTATO_PADRAO,
@@ -9,6 +9,7 @@ import {
   PAGINAS_PADRAO,
   PERGUNTAS_PADRAO,
   PROCEDIMENTOS_PADRAO,
+  SECOES_PADRAO,
   SEO_PADRAO,
 } from '../data/padrao';
 import { supabase } from '../shared/supabase';
@@ -17,6 +18,7 @@ interface ConteudoTransferido {
   home: ConteudoHome;
   contato: Contato;
   paginas: Paginas;
+  secoes: Secoes;
   seo: ConteudoSeo;
   procedimentos: Procedimento[];
   perguntas: Pergunta[];
@@ -56,6 +58,7 @@ export class Conteudo {
   readonly home = signal<ConteudoHome>(HOME_PADRAO);
   readonly contato = signal<Contato>(CONTATO_PADRAO);
   readonly paginas = signal<Paginas>(PAGINAS_PADRAO);
+  readonly secoes = signal<Secoes>(SECOES_PADRAO);
   readonly seo = signal<ConteudoSeo>(SEO_PADRAO);
   readonly procedimentos = signal<Procedimento[]>(PROCEDIMENTOS_PADRAO);
   readonly perguntas = signal<Pergunta[]>(PERGUNTAS_PADRAO);
@@ -73,6 +76,7 @@ export class Conteudo {
       this.home.set(recebido.home);
       this.contato.set(recebido.contato);
       this.paginas.set(recebido.paginas);
+      this.secoes.set(recebido.secoes);
       this.seo.set(recebido.seo);
       this.procedimentos.set(recebido.procedimentos);
       this.perguntas.set(recebido.perguntas);
@@ -86,6 +90,7 @@ export class Conteudo {
         home: this.home(),
         contato: this.contato(),
         paginas: this.paginas(),
+        secoes: this.secoes(),
         seo: this.seo(),
         procedimentos: this.procedimentos(),
         perguntas: this.perguntas(),
@@ -117,6 +122,7 @@ export class Conteudo {
         if (bloco.chave === 'home') this.home.set({ ...HOME_PADRAO, ...bloco.dados });
         if (bloco.chave === 'contato') this.contato.set({ ...CONTATO_PADRAO, ...bloco.dados });
         if (bloco.chave === 'paginas') this.paginas.set({ ...PAGINAS_PADRAO, ...bloco.dados });
+        if (bloco.chave === 'secoes') this.secoes.set({ ...SECOES_PADRAO, ...bloco.dados });
         if (bloco.chave === 'seo') {
           this.seo.set({
             ...SEO_PADRAO,
