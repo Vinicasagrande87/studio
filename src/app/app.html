@@ -66,7 +66,9 @@
             <div class="rodape-marca">
               <img src="logo-studio.png" alt="" class="rodape-logo">
               <span class="marca">Studio Dai Raupp</span>
-              <p>Remoção de tatuagem e micropigmentação a laser e regeneração dos fios, com atendimento individual e cuidado em cada detalhe.</p>
+              @if (paginas().rodapeTexto) {
+                <p>{{ paginas().rodapeTexto }}</p>
+              }
             </div>
 
             <div>

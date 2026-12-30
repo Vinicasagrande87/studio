@@ -49,6 +49,7 @@ insert into public.site_conteudo (chave, dados) values
   "horario": ""
 }$j$::jsonb),
 ('paginas', $j${
+  "rodapeTexto": "Remoção de tatuagem e micropigmentação a laser e regeneração dos fios, com atendimento individual e cuidado em cada detalhe.",
   "procedimentosTitulo": "Tratamentos pensados para *você*",
   "procedimentosTexto": "Tecnologia, técnica e um plano feito sob medida, do primeiro contato ao resultado.",
   "produtosTitulo": "Estamos preparando *algo especial*",

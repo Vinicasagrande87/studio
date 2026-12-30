@@ -69,6 +69,8 @@ export const CONTATO_PADRAO: Contato = {
 };
 
 export const PAGINAS_PADRAO: Paginas = {
+  rodapeTexto:
+    'Remoção de tatuagem e micropigmentação a laser e regeneração dos fios, com atendimento individual e cuidado em cada detalhe.',
   procedimentosTitulo: 'Tratamentos pensados para *você*',
   procedimentosTexto:
     'Tecnologia, técnica e um plano feito sob medida, do primeiro contato ao resultado.',
