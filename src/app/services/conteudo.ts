@@ -20,7 +20,8 @@ export class Conteudo {
   readonly perguntas = signal<Pergunta[]>(PERGUNTAS_PADRAO);
   readonly fatores = signal<Fator[]>(FATORES_PADRAO);
 
-  async carregar(): Promise<void> {
+  /** Busca tudo no Supabase. Devolve false se alguma parte não pôde ser lida (fica o que já estava). */
+  async carregar(): Promise<boolean> {
     try {
       const [blocos, procedimentos, perguntas, fatores] = await Promise.all([
         supabase.from('site_conteudo').select('chave, dados'),
@@ -37,8 +38,13 @@ export class Conteudo {
       if (procedimentos.data) this.procedimentos.set(procedimentos.data);
       if (perguntas.data) this.perguntas.set(perguntas.data);
       if (fatores.data) this.fatores.set(fatores.data);
+
+      const erro = blocos.error ?? procedimentos.error ?? perguntas.error ?? fatores.error;
+      if (erro) console.warn('Parte do conteúdo não pôde ser carregada do Supabase.', erro);
+      return !erro;
     } catch (erro) {
       console.warn('Não foi possível carregar o conteúdo do Supabase; usando o padrão.', erro);
+      return false;
     }
   }
 

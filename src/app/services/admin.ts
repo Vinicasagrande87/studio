@@ -1,15 +1,19 @@
-import { Injectable, inject } from '@angular/core';
+import { Injectable, computed, inject, signal } from '@angular/core';
 import { ToastController } from '@ionic/angular';
 import { BUCKET_IMAGENS, supabase } from '../shared/supabase';
 import { Conteudo } from './conteudo';
 
-type Linha = { id?: string } & Record<string, unknown>;
+type Linha = { id: string } & Record<string, unknown>;
 
 /** Operações de escrita usadas pelo painel /admin. */
 @Injectable({ providedIn: 'root' })
 export class Admin {
   private readonly conteudo = inject(Conteudo);
   private readonly toast = inject(ToastController);
+
+  private readonly enviosEmAndamento = signal(0);
+  /** Enquanto uma foto está sendo enviada não dá para salvar (gravaria a foto antiga). */
+  readonly enviandoFoto = computed(() => this.enviosEmAndamento() > 0);
 
   /** Mostra um aviso rápido no topo da tela. */
   async avisar(mensagem: string, tipo: 'sucesso' | 'erro' = 'sucesso'): Promise<void> {
@@ -32,36 +36,41 @@ export class Admin {
   }
 
   /**
-   * Salva uma lista inteira (procedimentos, perguntas, fatores) na ordem atual:
-   * remove o que foi excluído, atualiza o que existe e insere o que é novo.
+   * Salva uma lista inteira (procedimentos, perguntas, fatores) na ordem atual.
+   * Grava itens novos e existentes em um único comando e só depois exclui os removidos:
+   * se algo falhar, nada do que estava no banco se perde. Os itens novos já chegam com id,
+   * então tentar salvar de novo não duplica nada.
+   * Devolve false se salvou, mas não conseguiu reler o conteúdo.
    */
-  async salvarLista(tabela: string, itens: Linha[], idsOriginais: string[]): Promise<void> {
+  async salvarLista(tabela: string, itens: Linha[], idsOriginais: string[]): Promise<boolean> {
     const linhas = itens.map((item, indice) => ({ ...item, ordem: indice }));
-    const idsMantidos = new Set(linhas.filter((l) => l.id).map((l) => l.id));
+    const idsMantidos = new Set(linhas.map((l) => l.id));
     const remover = idsOriginais.filter((id) => !idsMantidos.has(id));
+
+    if (linhas.length) {
+      const { error } = await supabase.from(tabela).upsert(linhas);
+      if (error) throw new Error(`Erro ao salvar: ${error.message}`);
+    }
 
     if (remover.length) {
       const { error } = await supabase.from(tabela).delete().in('id', remover);
       if (error) throw new Error(`Erro ao excluir: ${error.message}`);
     }
 
-    const existentes = linhas.filter((l) => l.id);
-    if (existentes.length) {
-      const { error } = await supabase.from(tabela).upsert(existentes);
-      if (error) throw new Error(`Erro ao salvar: ${error.message}`);
-    }
-
-    const novos = linhas.filter((l) => !l.id).map(({ id: _id, ...resto }) => resto);
-    if (novos.length) {
-      const { error } = await supabase.from(tabela).insert(novos);
-      if (error) throw new Error(`Erro ao adicionar: ${error.message}`);
-    }
-
-    await this.conteudo.carregar();
+    return this.conteudo.carregar();
   }
 
   /** Envia uma foto (reduzida para no máximo 1600px) e devolve a URL pública. */
   async enviarImagem(arquivo: File): Promise<string> {
+    this.enviosEmAndamento.update((n) => n + 1);
+    try {
+      return await this.enviar(arquivo);
+    } finally {
+      this.enviosEmAndamento.update((n) => n - 1);
+    }
+  }
+
+  private async enviar(arquivo: File): Promise<string> {
     const imagem = await reduzirImagem(arquivo);
     const extensao = imagem.type === 'image/webp' ? 'webp' : (arquivo.name.split('.').pop() ?? 'jpg');
     const nome = `${Date.now()}-${Math.random().toString(36).slice(2, 8)}.${extensao}`;

@@ -17,34 +17,48 @@
     </div>
   </header>
 
-  <nav class="abas">
-    @for (a of abas; track a.id) {
-      <button type="button" [class.ativa]="aba() === a.id" (click)="aba.set(a.id)">{{ a.titulo }}</button>
-    }
-  </nav>
+  @if (estado() === 'pronto') {
+    <nav class="abas">
+      @for (a of abas; track a.id) {
+        <button type="button" [class.ativa]="aba() === a.id" (click)="aba.set(a.id)">{{ a.titulo }}</button>
+      }
+    </nav>
 
-  <main class="conteudo">
-    <p class="lembrete">As alterações só aparecem no site depois que você tocar em <strong>Salvar</strong> no fim de cada aba.</p>
+    <main class="conteudo">
+      <p class="lembrete">As alterações só aparecem no site depois que você tocar em <strong>Salvar</strong> no fim de cada aba.</p>
 
-    <!-- As abas ficam carregadas para não perder o que foi digitado ao trocar de aba -->
-    <div [hidden]="aba() !== 'home'"><app-home-editor /></div>
-    <div [hidden]="aba() !== 'procedimentos'"><app-procedimentos-editor /></div>
-    <div [hidden]="aba() !== 'fatores'">
-      <app-lista-editor
-        tabela="fatores"
-        titulo="7 fatores da remoção de tatuagem"
-        descricao="Aparecem numerados na seção bordô da página inicial."
-        textoAdicionar="Adicionar fator"
-        [campos]="camposFatores" />
-    </div>
-    <div [hidden]="aba() !== 'perguntas'">
-      <app-lista-editor
-        tabela="perguntas"
-        titulo="Perguntas frequentes"
-        descricao="Aparecem no fim da página Procedimentos."
-        textoAdicionar="Adicionar pergunta"
-        [campos]="camposPerguntas" />
-    </div>
-    <div [hidden]="aba() !== 'contato'"><app-contato-editor /></div>
-  </main>
+      <!-- As abas ficam carregadas para não perder o que foi digitado ao trocar de aba -->
+      <div [hidden]="aba() !== 'home'"><app-home-editor /></div>
+      <div [hidden]="aba() !== 'procedimentos'"><app-procedimentos-editor /></div>
+      <div [hidden]="aba() !== 'fatores'">
+        <app-lista-editor
+          tabela="fatores"
+          titulo="7 fatores da remoção de tatuagem"
+          descricao="Aparecem numerados na seção bordô da página inicial."
+          textoAdicionar="Adicionar fator"
+          [campos]="camposFatores" />
+      </div>
+      <div [hidden]="aba() !== 'perguntas'">
+        <app-lista-editor
+          tabela="perguntas"
+          titulo="Perguntas frequentes"
+          descricao="Aparecem no fim da página Procedimentos."
+          textoAdicionar="Adicionar pergunta"
+          [campos]="camposPerguntas" />
+      </div>
+      <div [hidden]="aba() !== 'contato'"><app-contato-editor /></div>
+    </main>
+  } @else {
+    <main class="conteudo">
+      <section class="admin-cartao">
+        @if (estado() === 'carregando') {
+          <p>Carregando o conteúdo do site...</p>
+        } @else {
+          <h2>Não foi possível carregar o conteúdo</h2>
+          <p class="ajuda">Para proteger o que já está no site, a edição fica bloqueada até a conexão voltar.</p>
+          <button class="btn btn-vinho" type="button" (click)="carregar()">Tentar de novo</button>
+        }
+      </section>
+    </main>
+  }
 </div>

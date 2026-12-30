@@ -15,7 +15,7 @@ import { emLinhas, emParagrafos, mensagemDeErro, mover } from '../util';
 })
 export class HomeEditor {
   private readonly conteudo = inject(Conteudo);
-  private readonly admin = inject(Admin);
+  protected readonly admin = inject(Admin);
 
   protected readonly icones = ICONES_DISPONIVEIS;
   protected readonly salvando = signal(false);
@@ -25,6 +25,16 @@ export class HomeEditor {
   protected sobreTexto = this.form.sobreTextos.join('\n\n');
 
   protected readonly mover = mover;
+  private salvo = this.estado();
+
+  /** Há edições que ainda não foram salvas? */
+  alterado(): boolean {
+    return this.estado() !== this.salvo;
+  }
+
+  private estado(): string {
+    return JSON.stringify([this.form, this.compromissosTexto, this.sobreTexto]);
+  }
 
   protected adicionarDiferencial(): void {
     this.form.diferenciais.push({ icone: 'sparkles-outline', titulo: '', texto: '' });
@@ -35,6 +45,7 @@ export class HomeEditor {
   }
 
   protected async salvar(): Promise<void> {
+    const enviado = this.estado();
     this.salvando.set(true);
     try {
       await this.admin.salvarBloco('home', {
@@ -43,6 +54,7 @@ export class HomeEditor {
         sobreTextos: emParagrafos(this.sobreTexto),
         diferenciais: this.form.diferenciais.filter((d) => d.titulo.trim()),
       });
+      this.salvo = enviado;
       await this.admin.avisar('Página inicial salva!');
     } catch (e) {
       await this.admin.avisar(mensagemDeErro(e), 'erro');

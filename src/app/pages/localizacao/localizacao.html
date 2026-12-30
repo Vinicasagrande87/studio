@@ -1,0 +1,16 @@
+<section class="localizacao">
+  <div class="container grade">
+    <div class="info">
+      <span class="eyebrow">Localização</span>
+      <h1>Venha nos <em>visitar</em></h1>
+      <p class="linha"><ion-icon name="location-outline"></ion-icon> <span class="endereco">{{ endereco() }}</span></p>
+      @if (contato().horario) {
+        <p class="linha"><ion-icon name="time-outline"></ion-icon> <span class="endereco">{{ contato().horario }}</span></p>
+      }
+      <a class="btn btn-vinho" [href]="comoChegar()" target="_blank" rel="noopener">
+        <ion-icon name="location-outline"></ion-icon> Como chegar
+      </a>
+    </div>
+    <iframe class="mapa" [src]="mapa()" title="Mapa com a localização do Studio Dai Raupp" loading="lazy"></iframe>
+  </div>
+</section>

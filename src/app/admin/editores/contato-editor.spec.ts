@@ -23,6 +23,8 @@ describe('normalizarInstagram', () => {
     expect(normalizarInstagram('@studio.raupp')).toEqual(esperado);
     expect(normalizarInstagram('studio.raupp')).toEqual(esperado);
     expect(normalizarInstagram('https://www.instagram.com/studio.raupp/?hl=pt')).toEqual(esperado);
+    expect(normalizarInstagram('www.instagram.com/studio.raupp')).toEqual(esperado);
+    expect(normalizarInstagram('instagram.com/studio.raupp/')).toEqual(esperado);
   });
 
   it('vazio esconde o Instagram', () => {

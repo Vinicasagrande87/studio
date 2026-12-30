@@ -8,6 +8,7 @@ import { ImagemCampo } from '../campos/imagem-campo';
 import { emLinhas, emParagrafos, mensagemDeErro, mover } from '../util';
 
 interface ProcedimentoEditavel extends Procedimento {
+  id: string;
   descricaoTexto: string;
   indicacoesTexto: string;
   aberto: boolean;
@@ -21,11 +22,22 @@ interface ProcedimentoEditavel extends Procedimento {
 })
 export class ProcedimentosEditor {
   private readonly conteudo = inject(Conteudo);
-  private readonly admin = inject(Admin);
+  protected readonly admin = inject(Admin);
 
   protected readonly salvando = signal(false);
   protected itens: ProcedimentoEditavel[] = [];
-  private idsOriginais: string[] = [];
+  /** Procedimentos que estão no banco: id → slug. */
+  private originais = new Map<string, string>();
+  private salvo = '';
+
+  /** Há edições que ainda não foram salvas? */
+  alterado(): boolean {
+    return this.estado() !== this.salvo;
+  }
+
+  private estado(): string {
+    return JSON.stringify(this.itens.map(({ aberto: _aberto, ...resto }) => resto));
+  }
 
   protected readonly mover = mover;
 
@@ -36,15 +48,18 @@ export class ProcedimentosEditor {
   private recarregar(): void {
     this.itens = this.conteudo.procedimentos().map((p) => ({
       ...structuredClone(p),
+      id: p.id ?? crypto.randomUUID(),
       descricaoTexto: p.descricao.join('\n\n'),
       indicacoesTexto: p.indicacoes.join('\n'),
       aberto: false,
     }));
-    this.idsOriginais = this.itens.filter((p) => p.id).map((p) => p.id!);
+    this.originais = new Map(this.itens.map((p) => [p.id, p.slug]));
+    this.salvo = this.estado();
   }
 
   protected adicionar(): void {
     this.itens.push({
+      id: crypto.randomUUID(),
       slug: '',
       titulo: '',
       resumo: '',
@@ -80,10 +95,13 @@ export class ProcedimentosEditor {
 
     // Gera endereços únicos a partir do título (usados nos links "Saiba mais")
     const usados = new Set<string>();
+    // Um endereço que ainda pertence a outro procedimento no banco também não pode ser usado
+    const ocupado = (slug: string, id: string) =>
+      usados.has(slug) || [...this.originais].some(([outro, s]) => s === slug && outro !== id);
     const linhas = this.itens.map((p) => {
       const base = gerarSlug(p.titulo) || 'procedimento';
       let slug = base;
-      for (let n = 2; usados.has(slug); n++) slug = `${base}-${n}`;
+      for (let n = 2; ocupado(slug, p.id); n++) slug = `${base}-${n}`;
       usados.add(slug);
 
       return {
@@ -101,8 +119,12 @@ export class ProcedimentosEditor {
 
     this.salvando.set(true);
     try {
-      await this.admin.salvarLista('procedimentos', linhas, this.idsOriginais);
-      this.recarregar();
+      if (await this.admin.salvarLista('procedimentos', linhas, [...this.originais.keys()])) {
+        this.recarregar();
+      } else {
+        this.originais = new Map(linhas.map((l) => [l.id, l.slug]));
+        this.salvo = this.estado();
+      }
       await this.admin.avisar('Procedimentos salvos!');
     } catch (e) {
       await this.admin.avisar(mensagemDeErro(e), 'erro');

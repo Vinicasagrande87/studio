@@ -1,7 +1,8 @@
-import { Component, computed, inject, signal } from '@angular/core';
+import { Component, computed, inject, signal, viewChild, viewChildren } from '@angular/core';
 import { Router } from '@angular/router';
 import { IonIcon } from '@ionic/angular';
 import { Auth } from '../../services/auth';
+import { Conteudo } from '../../services/conteudo';
 import { ContatoEditor } from '../editores/contato-editor';
 import { HomeEditor } from '../editores/home-editor';
 import { CampoLista, ListaEditor } from '../editores/lista-editor';
@@ -14,10 +15,21 @@ type Aba = 'home' | 'procedimentos' | 'fatores' | 'perguntas' | 'contato';
   imports: [IonIcon, HomeEditor, ProcedimentosEditor, ListaEditor, ContatoEditor],
   templateUrl: './painel.html',
   styleUrl: './painel.css',
+  host: { '(window:beforeunload)': 'aoFecharPagina($event)' },
 })
 export class Painel {
   private readonly auth = inject(Auth);
   private readonly router = inject(Router);
+  private readonly conteudo = inject(Conteudo);
+
+  /** Os editores só aparecem com o conteúdo real do banco: salvar o padrão apagaria as edições. */
+  protected readonly estado = signal<'carregando' | 'pronto' | 'erro'>('carregando');
+
+  private readonly homeEditor = viewChild(HomeEditor);
+  private readonly procedimentosEditor = viewChild(ProcedimentosEditor);
+  private readonly listaEditores = viewChildren(ListaEditor);
+  private readonly contatoEditor = viewChild(ContatoEditor);
+  private saindo = false;
 
   protected readonly email = computed(() => this.auth.sessao()?.user.email ?? '');
   protected readonly aba = signal<Aba>('home');
@@ -40,7 +52,40 @@ export class Painel {
     { chave: 'resposta', rotulo: 'Resposta', tipo: 'area' },
   ];
 
+  constructor() {
+    void this.carregar();
+  }
+
+  protected async carregar(): Promise<void> {
+    this.estado.set('carregando');
+    this.estado.set((await this.conteudo.carregar()) ? 'pronto' : 'erro');
+  }
+
+  private temAlteracoes(): boolean {
+    return [
+      this.homeEditor(),
+      this.procedimentosEditor(),
+      ...this.listaEditores(),
+      this.contatoEditor(),
+    ].some((editor) => editor?.alterado());
+  }
+
+  /** Pergunta antes de sair do painel com edições não salvas. */
+  podeSair(): boolean {
+    return (
+      this.saindo ||
+      !this.temAlteracoes() ||
+      confirm('Existem alterações que não foram salvas. Sair mesmo assim?')
+    );
+  }
+
+  protected aoFecharPagina(evento: BeforeUnloadEvent): void {
+    if (this.temAlteracoes()) evento.preventDefault();
+  }
+
   protected async sair(): Promise<void> {
+    if (!this.podeSair()) return;
+    this.saindo = true;
     await this.auth.sair();
     await this.router.navigateByUrl('/admin/login');
   }

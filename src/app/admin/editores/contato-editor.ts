@@ -36,7 +36,7 @@ import { mensagemDeErro } from '../util';
         <div class="campo">
           <label>Endereço</label>
           <textarea rows="3" [(ngModel)]="contato.endereco"></textarea>
-          <small>Opcional. Se ficar vazio, não aparece no site.</small>
+          <small>Aparece no rodapé e na página Localização. Se ficar vazio, some do rodapé e a página mostra o endereço original.</small>
         </div>
         <div class="campo">
           <label>Horário de atendimento</label>
@@ -84,6 +84,16 @@ export class ContatoEditor {
   protected paginas: Paginas = structuredClone(this.conteudo.paginas());
   protected whatsappCampo = this.contato.whatsappExibicao || this.contato.whatsapp;
   protected instagramCampo = this.contato.instagramUsuario;
+  private salvo = this.estado();
+
+  /** Há edições que ainda não foram salvas? */
+  alterado(): boolean {
+    return this.estado() !== this.salvo;
+  }
+
+  private estado(): string {
+    return JSON.stringify([this.contato, this.paginas, this.whatsappCampo, this.instagramCampo]);
+  }
 
   protected async salvar(): Promise<void> {
     const whatsapp = normalizarWhatsapp(this.whatsappCampo);
@@ -105,6 +115,7 @@ export class ContatoEditor {
       this.whatsappCampo = whatsapp.exibicao;
       this.instagramCampo = instagram.usuario;
       await this.admin.salvarBloco('paginas', this.paginas);
+      this.salvo = this.estado();
       await this.admin.avisar('Contato e páginas salvos!');
     } catch (e) {
       await this.admin.avisar(mensagemDeErro(e), 'erro');
@@ -126,11 +137,11 @@ export function normalizarWhatsapp(entrada: string): { numero: string; exibicao:
   return { numero: digitos, exibicao: `(${ddd}) ${resto.slice(0, corte)}-${resto.slice(corte)}` };
 }
 
-/** Aceita "@perfil", "perfil" ou o link completo do Instagram. */
+/** Aceita "@perfil", "perfil" ou o link do Instagram, com ou sem https://. */
 export function normalizarInstagram(entrada: string): { usuario: string; url: string } {
   const perfil = entrada
     .trim()
-    .replace(/^https?:\/\/(www\.)?instagram\.com\//i, '')
+    .replace(/^(https?:\/\/)?(www\.|m\.)?instagram\.com(\/|$)/i, '')
     .replace(/[/?#].*$/, '')
     .replace(/^@/, '');
   if (!perfil) return { usuario: '', url: '' };

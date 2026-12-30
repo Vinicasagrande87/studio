@@ -21,6 +21,9 @@ export class Home {
 
   protected readonly whatsapp = computed(() => this.conteudo.linkWhatsapp());
   protected readonly whatsappTatuagem = computed(() =>
-    this.conteudo.linkWhatsapp(this.procedimentos()[0]?.mensagem),
+    this.conteudo.linkWhatsapp(
+      // Pelo nome, e não pela posição: a ordem dos procedimentos pode mudar no painel
+      this.procedimentos().find((p) => /tatuagem/i.test(p.titulo))?.mensagem,
+    ),
   );
 }
