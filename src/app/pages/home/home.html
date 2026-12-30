@@ -70,7 +70,7 @@
 </section>
 
 <!-- ===== DIFERENCIAIS ===== -->
-@if (h.diferenciais.length) {
+@if (secoes().diferenciais && h.diferenciais.length) {
   <section class="diferenciais">
     <div class="container diferenciais-grid">
       @for (d of h.diferenciais; track $index) {
@@ -87,60 +87,64 @@
 }
 
 <!-- ===== PROCEDIMENTOS ===== -->
-<section class="secao">
-  <div class="container">
-    <div class="secao-titulo" appReveal>
-      <span class="eyebrow">{{ h.procedimentosEyebrow }}</span>
-      <h2 [innerHTML]="h.procedimentosTitulo | destaque"></h2>
-      <p>{{ h.procedimentosTexto }}</p>
-    </div>
+@if (secoes().procedimentos) {
+  <section class="secao">
+    <div class="container">
+      <div class="secao-titulo" appReveal>
+        <span class="eyebrow">{{ h.procedimentosEyebrow }}</span>
+        <h2 [innerHTML]="h.procedimentosTitulo | destaque"></h2>
+        <p>{{ h.procedimentosTexto }}</p>
+      </div>
 
-    <div class="cards">
-      @for (p of procedimentos(); track p.slug) {
-        <div class="card" appReveal>
-          @if (p.campanha?.selo) {
-            <span class="campanha-selo">{{ p.campanha?.selo }}</span>
-          }
-          <a class="card-principal" [routerLink]="['/procedimentos']" [fragment]="p.slug">
-            <div class="card-img">
-              <img [src]="p.imagem" [alt]="p.titulo" loading="lazy">
-            </div>
-            <div class="card-corpo">
-              <h3>{{ p.titulo }}</h3>
-              <p>{{ p.resumo }}</p>
-              <span class="card-link">Saiba mais <ion-icon name="arrow-forward"></ion-icon></span>
-            </div>
-          </a>
-          @if (p.campanha; as c) {
-            <a class="btn btn-vinho btn-sm" [href]="c.whatsapp" target="_blank" rel="noopener">
-              <ion-icon name="logo-whatsapp"></ion-icon> Quero aproveitar
+      <div class="cards">
+        @for (p of procedimentos(); track p.slug) {
+          <div class="card" appReveal>
+            @if (p.campanha?.selo) {
+              <span class="campanha-selo">{{ p.campanha?.selo }}</span>
+            }
+            <a class="card-principal" [routerLink]="['/procedimentos']" [fragment]="p.slug">
+              <div class="card-img">
+                <img [src]="p.imagem" [alt]="p.titulo" loading="lazy">
+              </div>
+              <div class="card-corpo">
+                <h3>{{ p.titulo }}</h3>
+                <p>{{ p.resumo }}</p>
+                <span class="card-link">Saiba mais <ion-icon name="arrow-forward"></ion-icon></span>
+              </div>
             </a>
-          }
-        </div>
-      }
+            @if (p.campanha; as c) {
+              <a class="btn btn-vinho btn-sm" [href]="c.whatsapp" target="_blank" rel="noopener">
+                <ion-icon name="logo-whatsapp"></ion-icon> Quero aproveitar
+              </a>
+            }
+          </div>
+        }
+      </div>
     </div>
-  </div>
-</section>
+  </section>
+}
 
 <!-- ===== SOBRE ===== -->
-<section class="secao sobre">
-  <div class="container sobre-grid">
-    <div class="sobre-foto" appReveal>
-      <img [src]="h.sobreFoto" alt="Studio Dai Raupp" loading="lazy">
+@if (secoes().sobre) {
+  <section class="secao sobre">
+    <div class="container sobre-grid">
+      <div class="sobre-foto" appReveal>
+        <img [src]="h.sobreFoto" alt="Studio Dai Raupp" loading="lazy">
+      </div>
+      <div class="sobre-texto" appReveal>
+        <span class="eyebrow">{{ h.sobreEyebrow }}</span>
+        <h2 [innerHTML]="h.sobreTitulo | destaque"></h2>
+        @for (paragrafo of h.sobreTextos; track $index) {
+          <p>{{ paragrafo }}</p>
+        }
+        <span class="assinatura">{{ h.assinatura }}</span>
+      </div>
     </div>
-    <div class="sobre-texto" appReveal>
-      <span class="eyebrow">{{ h.sobreEyebrow }}</span>
-      <h2 [innerHTML]="h.sobreTitulo | destaque"></h2>
-      @for (paragrafo of h.sobreTextos; track $index) {
-        <p>{{ paragrafo }}</p>
-      }
-      <span class="assinatura">{{ h.assinatura }}</span>
-    </div>
-  </div>
-</section>
+  </section>
+}
 
 <!-- ===== FATORES ===== -->
-@if (fatores().length) {
+@if (secoes().fatores && fatores().length) {
   <section class="secao fatores">
     <div class="container">
       <div class="secao-titulo" appReveal>
@@ -169,30 +173,34 @@
 }
 
 <!-- ===== RESULTADO ===== -->
-<section class="secao">
-  <div class="container resultado-grid">
-    <div class="resultado-texto" appReveal>
-      <span class="eyebrow">{{ h.resultadoEyebrow }}</span>
-      <h2 [innerHTML]="h.resultadoTitulo | destaque"></h2>
-      <p>{{ h.resultadoTexto }}</p>
-      <a class="btn btn-contorno" routerLink="/procedimentos">
-        Conhecer os procedimentos <ion-icon name="arrow-forward"></ion-icon>
-      </a>
+@if (secoes().resultado) {
+  <section class="secao">
+    <div class="container resultado-grid">
+      <div class="resultado-texto" appReveal>
+        <span class="eyebrow">{{ h.resultadoEyebrow }}</span>
+        <h2 [innerHTML]="h.resultadoTitulo | destaque"></h2>
+        <p>{{ h.resultadoTexto }}</p>
+        <a class="btn btn-contorno" routerLink="/procedimentos">
+          Conhecer os procedimentos <ion-icon name="arrow-forward"></ion-icon>
+        </a>
+      </div>
+      <div class="resultado-foto" appReveal>
+        <img [src]="h.resultadoFoto" alt="Resultado de procedimento" loading="lazy">
+      </div>
     </div>
-    <div class="resultado-foto" appReveal>
-      <img [src]="h.resultadoFoto" alt="Resultado de procedimento" loading="lazy">
-    </div>
-  </div>
-</section>
+  </section>
+}
 
 <!-- ===== CTA FINAL ===== -->
-<section class="cta">
-  <div class="container cta-conteudo" appReveal>
-    <span class="eyebrow">{{ h.ctaEyebrow }}</span>
-    <h2 class="titulo-claro" [innerHTML]="h.ctaTitulo | destaque"></h2>
-    <p>{{ h.ctaTexto }}</p>
-    <a class="btn btn-dourado" [href]="whatsapp()" target="_blank" rel="noopener">
-      <ion-icon name="logo-whatsapp"></ion-icon> Agendar pelo WhatsApp
-    </a>
-  </div>
-</section>
+@if (secoes().cta) {
+  <section class="cta">
+    <div class="container cta-conteudo" appReveal>
+      <span class="eyebrow">{{ h.ctaEyebrow }}</span>
+      <h2 class="titulo-claro" [innerHTML]="h.ctaTitulo | destaque"></h2>
+      <p>{{ h.ctaTexto }}</p>
+      <a class="btn btn-dourado" [href]="whatsapp()" target="_blank" rel="noopener">
+        <ion-icon name="logo-whatsapp"></ion-icon> Agendar pelo WhatsApp
+      </a>
+    </div>
+  </section>
+}

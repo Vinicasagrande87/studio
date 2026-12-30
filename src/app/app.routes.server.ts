@@ -5,6 +5,7 @@ export const serverRoutes: ServerRoute[] = [
   { path: '', renderMode: RenderMode.Server },
   { path: 'home', renderMode: RenderMode.Server },
   { path: 'procedimentos', renderMode: RenderMode.Server },
+  // Pode ser escondida no painel: nesse caso a página 404 troca o status da resposta (ver Naoencontrada)
   { path: 'produtos', renderMode: RenderMode.Server },
   { path: 'localizacao', renderMode: RenderMode.Server },
 

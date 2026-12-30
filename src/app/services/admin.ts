@@ -31,7 +31,7 @@ export class Admin {
     await aviso.present();
   }
 
-  /** Salva um bloco de conteúdo (home, contato, paginas). */
+  /** Salva um bloco de conteúdo (home, contato, paginas, secoes, seo). */
   async salvarBloco(chave: string, dados: object): Promise<void> {
     const { error } = await supabase
       .from('site_conteudo')

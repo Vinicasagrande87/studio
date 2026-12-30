@@ -8,13 +8,14 @@ import { ContatoEditor } from '../editores/contato-editor';
 import { HomeEditor } from '../editores/home-editor';
 import { CampoLista, ListaEditor } from '../editores/lista-editor';
 import { ProcedimentosEditor } from '../editores/procedimentos-editor';
+import { SecoesEditor } from '../editores/secoes-editor';
 import { SeoEditor } from '../editores/seo-editor';
 
-type Aba = 'home' | 'campanhas' | 'procedimentos' | 'fatores' | 'perguntas' | 'contato' | 'seo';
+type Aba = 'home' | 'secoes' | 'campanhas' | 'procedimentos' | 'fatores' | 'perguntas' | 'contato' | 'seo';
 
 @Component({
   selector: 'app-painel',
-  imports: [IonIcon, HomeEditor, CampanhasEditor, ProcedimentosEditor, ListaEditor, ContatoEditor, SeoEditor],
+  imports: [IonIcon, HomeEditor, CampanhasEditor, ProcedimentosEditor, ListaEditor, ContatoEditor, SecoesEditor, SeoEditor],
   templateUrl: './painel.html',
   styleUrl: './painel.css',
   host: { '(window:beforeunload)': 'aoFecharPagina($event)' },
@@ -28,6 +29,7 @@ export class Painel {
   protected readonly estado = signal<'carregando' | 'pronto' | 'erro'>('carregando');
 
   private readonly homeEditor = viewChild(HomeEditor);
+  private readonly secoesEditor = viewChild(SecoesEditor);
   private readonly campanhasEditor = viewChild(CampanhasEditor);
   private readonly procedimentosEditor = viewChild(ProcedimentosEditor);
   private readonly listaEditores = viewChildren(ListaEditor);
@@ -40,6 +42,7 @@ export class Painel {
 
   protected readonly abas: { id: Aba; titulo: string }[] = [
     { id: 'home', titulo: 'Página inicial' },
+    { id: 'secoes', titulo: 'Seções' },
     { id: 'campanhas', titulo: 'Campanhas' },
     { id: 'procedimentos', titulo: 'Procedimentos' },
     { id: 'fatores', titulo: '7 fatores' },
@@ -70,6 +73,7 @@ export class Painel {
   private temAlteracoes(): boolean {
     return [
       this.homeEditor(),
+      this.secoesEditor(),
       this.campanhasEditor(),
       this.procedimentosEditor(),
       ...this.listaEditores(),

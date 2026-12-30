@@ -1,6 +1,6 @@
 // Conteúdo padrão: usado enquanto o Supabase carrega ou se ele estiver fora do ar.
 // É o mesmo conteúdo de supabase/seed.sql.
-import { Campanha, ConteudoHome, ConteudoSeo, Contato, Fator, Paginas, Pergunta, Procedimento } from './modelos';
+import { Campanha, ConteudoHome, ConteudoSeo, Contato, Fator, Paginas, Pergunta, Procedimento, Secoes } from './modelos';
 
 /** Mostrado na página Localização enquanto o endereço não é preenchido no painel. */
 export const ENDERECO_PADRAO = 'Rua Vereador Adão Santos, 1844. Bairro São José, Canoas/RS';
@@ -77,6 +77,16 @@ export const PAGINAS_PADRAO: Paginas = {
   produtosTitulo: 'Estamos preparando *algo especial*',
   produtosTexto:
     'Em breve você vai encontrar aqui os produtos do studio. Enquanto isso, fale com a gente pelo WhatsApp para saber o que está disponível.',
+};
+
+export const SECOES_PADRAO: Secoes = {
+  produtos: true,
+  diferenciais: true,
+  procedimentos: true,
+  sobre: true,
+  fatores: true,
+  resultado: true,
+  cta: true,
 };
 
 export const SEO_PADRAO: ConteudoSeo = {

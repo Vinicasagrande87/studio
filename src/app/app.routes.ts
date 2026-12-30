@@ -1,3 +1,4 @@
+import { inject } from '@angular/core';
 import { Routes } from '@angular/router';
 import { Home } from './pages/home/home';
 import { Produtos } from './pages/produtos/produtos';
@@ -6,11 +7,18 @@ import { Localizacao } from './pages/localizacao/localizacao';
 import { Naoencontrada } from './pages/naoencontrada/naoencontrada';
 import type { Painel } from './admin/painel/painel';
 import { adminGuard } from './services/auth';
+import { Conteudo } from './services/conteudo';
 
 export const routes: Routes = [
   { path: '', redirectTo: 'home', pathMatch: 'full' },
   { path: 'home', component: Home, data: { seo: 'home' } },
-  { path: 'produtos', component: Produtos, data: { seo: 'produtos' } },
+  {
+    path: 'produtos',
+    component: Produtos,
+    data: { seo: 'produtos' },
+    // Escondida no painel, a página cai na rota '**' (404)
+    canMatch: [() => inject(Conteudo).secoes().produtos],
+  },
   { path: 'procedimentos', component: Procedimentos, data: { seo: 'procedimentos' } },
   { path: 'localizacao', component: Localizacao, data: { seo: 'localizacao' } },
 

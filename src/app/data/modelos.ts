@@ -52,6 +52,17 @@ export interface Paginas {
   rodapeTexto: string;
 }
 
+/** O que aparece no site: a página Produtos e as seções da Home que podem ser escondidas. */
+export interface Secoes {
+  produtos: boolean;
+  diferenciais: boolean;
+  procedimentos: boolean;
+  sobre: boolean;
+  fatores: boolean;
+  resultado: boolean;
+  cta: boolean;
+}
+
 export type PaginaSeo = 'home' | 'procedimentos' | 'produtos' | 'localizacao';
 
 /** Título e descrição no Google e prévia do link nas redes. */

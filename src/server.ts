@@ -6,7 +6,9 @@ import {
 } from '@angular/ssr/node';
 import express from 'express';
 import { join } from 'node:path';
-import { PAGINAS_PUBLICAS, SITE_URL, urlCompleta } from './app/config';
+import { SITE_URL, paginasPublicas, urlCompleta } from './app/config';
+import { SECOES_PADRAO } from './app/data/padrao';
+import { supabase } from './app/shared/supabase';
 
 const browserDistFolder = join(import.meta.dirname, '../browser');
 
@@ -28,8 +30,15 @@ app.get('/robots.txt', (_req, res) => {
   res.type('text/plain').send(`User-agent: *\nDisallow: /admin\n\nSitemap: ${SITE_URL}/sitemap.xml\n`);
 });
 
-app.get('/sitemap.xml', (_req, res) => {
-  const urls = PAGINAS_PUBLICAS.map((p) => `  <url><loc>${urlCompleta(p)}</loc></url>`).join('\n');
+app.get('/sitemap.xml', async (_req, res) => {
+  // Em caso de falha do banco, `data` vem vazio e vale o padrão
+  const { data } = await supabase
+    .from('site_conteudo')
+    .select('dados')
+    .eq('chave', 'secoes')
+    .abortSignal(AbortSignal.timeout(4000))
+    .maybeSingle();
+  const urls = paginasPublicas({ ...SECOES_PADRAO, ...data?.dados }).map((p) => `  <url><loc>${urlCompleta(p)}</loc></url>`).join('\n');
   res
     .type('application/xml')
     .send(

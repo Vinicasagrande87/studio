@@ -30,6 +30,16 @@ describe('Home', () => {
     expect(decodeURIComponent(link)).toContain('remoção de tatuagem');
   });
 
+  it('esconde só as seções desmarcadas no painel', async () => {
+    const el = fixture.nativeElement as HTMLElement;
+    const visiveis = () => ['.diferenciais', '.cards', '.sobre', '.fatores', '.resultado-grid', '.cta'].filter((s) => el.querySelector(s));
+    expect(visiveis()).toHaveLength(6);
+    TestBed.inject(Conteudo).secoes.update((s) => ({ ...s, sobre: false, resultado: false }));
+    await fixture.whenStable();
+    expect(visiveis()).toEqual(['.diferenciais', '.cards', '.fatores', '.cta']);
+    expect(el.querySelector('.hero')).not.toBeNull();
+  });
+
   it('mostra a campanha no topo e só no card do procedimento ligado', async () => {
     const conteudo = TestBed.inject(Conteudo);
     conteudo.procedimentos.update((lista) => lista.map((p, i) => ({ ...p, id: `p${i}` })));
