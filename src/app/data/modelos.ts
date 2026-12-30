@@ -52,6 +52,14 @@ export interface Paginas {
   rodapeTexto: string;
 }
 
+export type PaginaSeo = 'home' | 'procedimentos' | 'produtos' | 'localizacao';
+
+/** Título e descrição no Google e prévia do link nas redes. */
+export interface ConteudoSeo {
+  imagem: string;
+  paginas: Record<PaginaSeo, { titulo: string; descricao: string }>;
+}
+
 export interface Procedimento {
   id?: string;
   slug: string;

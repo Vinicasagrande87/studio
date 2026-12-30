@@ -1,4 +1,5 @@
-import { Component, computed, inject, signal, viewChild } from '@angular/core';
+import { isPlatformBrowser } from '@angular/common';
+import { Component, PLATFORM_ID, computed, inject, signal, viewChild } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { NavigationEnd, Router, RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
 import { filter } from 'rxjs';
@@ -16,33 +17,8 @@ import {
   IonMenuToggle,
   IonToolbar,
 } from '@ionic/angular';
-import { addIcons } from 'ionicons';
-import {
-  addOutline,
-  arrowDown,
-  arrowForward,
-  arrowUp,
-  bagHandleOutline,
-  callOutline,
-  checkmarkCircle,
-  flashOutline,
-  heartOutline,
-  homeOutline,
-  imageOutline,
-  leafOutline,
-  locationOutline,
-  logOutOutline,
-  logoInstagram,
-  logoWhatsapp,
-  openOutline,
-  personOutline,
-  shieldCheckmarkOutline,
-  sparklesOutline,
-  starOutline,
-  timeOutline,
-  trashOutline,
-} from 'ionicons/icons';
 import { Conteudo } from './services/conteudo';
+import { Seo } from './services/seo';
 
 @Component({
   selector: 'app-root',
@@ -87,31 +63,8 @@ export class App {
   private readonly conteudoPagina = viewChild(IonContent);
 
   constructor() {
-    addIcons({
-      addOutline,
-      arrowDown,
-      arrowForward,
-      arrowUp,
-      bagHandleOutline,
-      callOutline,
-      checkmarkCircle,
-      flashOutline,
-      heartOutline,
-      homeOutline,
-      imageOutline,
-      leafOutline,
-      locationOutline,
-      logOutOutline,
-      logoInstagram,
-      logoWhatsapp,
-      openOutline,
-      personOutline,
-      shieldCheckmarkOutline,
-      sparklesOutline,
-      starOutline,
-      timeOutline,
-      trashOutline,
-    });
+    inject(Seo);
+    const noNavegador = isPlatformBrowser(inject(PLATFORM_ID));
 
     inject(Router)
       .events.pipe(
@@ -121,7 +74,8 @@ export class App {
       .subscribe((e) => {
         this.emAdmin.set(e.urlAfterRedirects.startsWith('/admin'));
         // Ao trocar de página, volta para o topo (exceto quando o link aponta para uma seção)
-        if (!e.urlAfterRedirects.includes('#')) {
+        // e não na primeira, em que o visitante pode já ter rolado a página pronta do servidor
+        if (noNavegador && e.id > 1 && !e.urlAfterRedirects.includes('#')) {
           this.conteudoPagina()?.scrollToTop(0);
         }
       });

@@ -54,6 +54,27 @@ insert into public.site_conteudo (chave, dados) values
   "procedimentosTexto": "Tecnologia, técnica e um plano feito sob medida, do primeiro contato ao resultado.",
   "produtosTitulo": "Estamos preparando *algo especial*",
   "produtosTexto": "Em breve você vai encontrar aqui os produtos do studio. Enquanto isso, fale com a gente pelo WhatsApp para saber o que está disponível."
+}$j$::jsonb),
+('seo', $j${
+  "imagem": "compartilhar.jpg",
+  "paginas": {
+    "home": {
+      "titulo": "Studio Dai Raupp | Remoção a laser e regeneração dos fios",
+      "descricao": "Remoção de tatuagem e de micropigmentação a laser e tratamentos para queda e regeneração dos fios em Canoas/RS. Agende sua avaliação pelo WhatsApp."
+    },
+    "procedimentos": {
+      "titulo": "Procedimentos a laser e capilares | Studio Dai Raupp",
+      "descricao": "Remoção de tatuagem, remoção de micropigmentação de sobrancelhas e regeneração dos fios: veja como funciona, indicações e perguntas frequentes."
+    },
+    "produtos": {
+      "titulo": "Produtos | Studio Dai Raupp",
+      "descricao": "Em breve, os produtos do Studio Dai Raupp. Consulte pelo WhatsApp o que está disponível."
+    },
+    "localizacao": {
+      "titulo": "Localização em Canoas/RS | Studio Dai Raupp",
+      "descricao": "Veja o endereço do Studio Dai Raupp em Canoas/RS, o mapa e como chegar."
+    }
+  }
 }$j$::jsonb)
 on conflict (chave) do nothing;
 

@@ -1,6 +1,7 @@
 <ion-app>
   <!-- Menu lateral do celular -->
-  <ion-menu contentId="main-content" side="end" [disabled]="emAdmin()">
+  <!-- content-id: lido pelo Ionic no HTML do servidor, antes de o Angular iniciar -->
+  <ion-menu contentId="main-content" content-id="main-content" side="end" [disabled]="emAdmin()">
     <ion-content class="menu">
       <div class="menu-topo">
         <img src="logo-studio.png" alt="" class="menu-logo">

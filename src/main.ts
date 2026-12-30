@@ -1,6 +1,6 @@
-import { bootstrapApplication } from '@angular/platform-browser';
-import { appConfig } from './app/app.config';
-import { App } from './app/app';
+import { prepararIonic } from './app/shared/ionic';
 
-bootstrapApplication(App, appConfig)
-  .catch((err) => console.error(err));
+prepararIonic();
+
+// Import dinâmico de propósito: os componentes do Ionic só carregam depois da preparação acima
+import('./bootstrap').then(({ iniciar }) => iniciar()).catch((err) => console.error(err));

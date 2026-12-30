@@ -3,6 +3,10 @@ import { ToastController } from '@ionic/angular';
 import { BUCKET_IMAGENS, supabase } from '../shared/supabase';
 import { Conteudo } from './conteudo';
 
+/** JPEG é usado na prévia de link, que nem todo aplicativo mostra em WebP. */
+export type FormatoImagem = 'image/webp' | 'image/jpeg';
+const EXTENSOES: Record<string, string> = { 'image/webp': 'webp', 'image/jpeg': 'jpg', 'image/png': 'png' };
+
 type Linha = { id: string } & Record<string, unknown>;
 
 /** Operações de escrita usadas pelo painel /admin. */
@@ -61,18 +65,18 @@ export class Admin {
   }
 
   /** Envia uma foto (reduzida para no máximo 1600px) e devolve a URL pública. */
-  async enviarImagem(arquivo: File): Promise<string> {
+  async enviarImagem(arquivo: File, formato: FormatoImagem = 'image/webp'): Promise<string> {
     this.enviosEmAndamento.update((n) => n + 1);
     try {
-      return await this.enviar(arquivo);
+      return await this.enviar(arquivo, formato);
     } finally {
       this.enviosEmAndamento.update((n) => n - 1);
     }
   }
 
-  private async enviar(arquivo: File): Promise<string> {
-    const imagem = await reduzirImagem(arquivo);
-    const extensao = imagem.type === 'image/webp' ? 'webp' : (arquivo.name.split('.').pop() ?? 'jpg');
+  private async enviar(arquivo: File, formato: FormatoImagem): Promise<string> {
+    const imagem = await reduzirImagem(arquivo, formato);
+    const extensao = EXTENSOES[imagem.type] ?? arquivo.name.split('.').pop() ?? 'jpg';
     const nome = `${Date.now()}-${Math.random().toString(36).slice(2, 8)}.${extensao}`;
 
     const { error } = await supabase.storage.from(BUCKET_IMAGENS).upload(nome, imagem, {
@@ -90,15 +94,21 @@ export class Admin {
   }
 }
 
-async function reduzirImagem(arquivo: File, ladoMaximo = 1600): Promise<Blob> {
+async function reduzirImagem(arquivo: File, formato: FormatoImagem, ladoMaximo = 1600): Promise<Blob> {
   try {
     const bitmap = await createImageBitmap(arquivo);
     const escala = Math.min(1, ladoMaximo / Math.max(bitmap.width, bitmap.height));
     const canvas = document.createElement('canvas');
     canvas.width = Math.round(bitmap.width * escala);
     canvas.height = Math.round(bitmap.height * escala);
-    canvas.getContext('2d')?.drawImage(bitmap, 0, 0, canvas.width, canvas.height);
-    const blob = await new Promise<Blob | null>((ok) => canvas.toBlob(ok, 'image/webp', 0.85));
+    const contexto = canvas.getContext('2d');
+    if (contexto && formato === 'image/jpeg') {
+      // JPEG não tem transparência: sem isto o fundo ficaria preto
+      contexto.fillStyle = '#fff';
+      contexto.fillRect(0, 0, canvas.width, canvas.height);
+    }
+    contexto?.drawImage(bitmap, 0, 0, canvas.width, canvas.height);
+    const blob = await new Promise<Blob | null>((ok) => canvas.toBlob(ok, formato, 0.85));
     return blob ?? arquivo;
   } catch {
     return arquivo;

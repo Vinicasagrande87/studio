@@ -1,6 +1,6 @@
 import { Component, inject, input, model, signal } from '@angular/core';
 import { IonIcon } from '@ionic/angular';
-import { Admin } from '../../services/admin';
+import { Admin, FormatoImagem } from '../../services/admin';
 import { mensagemDeErro } from '../util';
 
 /** Mostra a foto atual e permite trocar enviando um arquivo do celular ou do computador. */
@@ -93,6 +93,7 @@ export class ImagemCampo {
 
   readonly valor = model<string>('');
   readonly rotulo = input('');
+  readonly formato = input<FormatoImagem>('image/webp');
 
   protected readonly enviando = signal(false);
   protected readonly erro = signal('');
@@ -106,7 +107,7 @@ export class ImagemCampo {
     this.erro.set('');
     this.enviando.set(true);
     try {
-      this.valor.set(await this.admin.enviarImagem(arquivo));
+      this.valor.set(await this.admin.enviarImagem(arquivo, this.formato()));
     } catch (e) {
       this.erro.set(mensagemDeErro(e));
     } finally {

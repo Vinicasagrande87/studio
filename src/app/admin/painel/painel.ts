@@ -7,12 +7,13 @@ import { ContatoEditor } from '../editores/contato-editor';
 import { HomeEditor } from '../editores/home-editor';
 import { CampoLista, ListaEditor } from '../editores/lista-editor';
 import { ProcedimentosEditor } from '../editores/procedimentos-editor';
+import { SeoEditor } from '../editores/seo-editor';
 
-type Aba = 'home' | 'procedimentos' | 'fatores' | 'perguntas' | 'contato';
+type Aba = 'home' | 'procedimentos' | 'fatores' | 'perguntas' | 'contato' | 'seo';
 
 @Component({
   selector: 'app-painel',
-  imports: [IonIcon, HomeEditor, ProcedimentosEditor, ListaEditor, ContatoEditor],
+  imports: [IonIcon, HomeEditor, ProcedimentosEditor, ListaEditor, ContatoEditor, SeoEditor],
   templateUrl: './painel.html',
   styleUrl: './painel.css',
   host: { '(window:beforeunload)': 'aoFecharPagina($event)' },
@@ -29,6 +30,7 @@ export class Painel {
   private readonly procedimentosEditor = viewChild(ProcedimentosEditor);
   private readonly listaEditores = viewChildren(ListaEditor);
   private readonly contatoEditor = viewChild(ContatoEditor);
+  private readonly seoEditor = viewChild(SeoEditor);
   private saindo = false;
 
   protected readonly email = computed(() => this.auth.sessao()?.user.email ?? '');
@@ -40,6 +42,7 @@ export class Painel {
     { id: 'fatores', titulo: '7 fatores' },
     { id: 'perguntas', titulo: 'Perguntas' },
     { id: 'contato', titulo: 'Contato e páginas' },
+    { id: 'seo', titulo: 'Google e WhatsApp' },
   ];
 
   protected readonly camposFatores: CampoLista[] = [
@@ -67,6 +70,7 @@ export class Painel {
       this.procedimentosEditor(),
       ...this.listaEditores(),
       this.contatoEditor(),
+      this.seoEditor(),
     ].some((editor) => editor?.alterado());
   }
 
